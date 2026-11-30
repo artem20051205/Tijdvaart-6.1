@@ -39,11 +39,30 @@ body {
     flex-direction: column;
 }
 
-.kaartdiv img {
+.kaart {
     width: 100%;
     flex: 1;
     min-height: 0;
-    object-fit: cover;
+}
+
+/* rondje met nummer op de kaart */
+.kaart-punt {
+    box-sizing: border-box;
+    border: 2px solid white;
+    border-radius: 50%;
+    background-color: #d72f19;
+    color: white;
+    font-weight: bold;
+    text-align: center;
+    line-height: 32px;
+}
+
+/* de boot op de kaart */
+.boot {
+    box-sizing: border-box;
+    border: 3px solid white;
+    border-radius: 50%;
+    background-color: #1f6fb2;
 }
 
 .info {
@@ -86,4 +105,15 @@ body {
 
 .punten button:hover {
     background-color: #a82412;
+}
+
+/* het punt waar de boot nu is */
+.punten button.actief {
+    background-color: white;
+    color: #d72f19;
+    transform: scale(1.15);
+}
+
+.punten button {
+    transition: transform 0.2s, background-color 0.2s;
 }

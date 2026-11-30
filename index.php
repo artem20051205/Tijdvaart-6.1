@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tijdvaart</title>
+    <link rel="stylesheet" href="assets/leaflet/leaflet.css">
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -20,7 +21,7 @@
         </div>
 
         <div class="kaartdiv">
-            <img src="assets/image.png" alt="Kaart van de Oudegracht">
+            <div class="kaart" id="kaart"></div>
 
             <div class="punten" id="punten"></div>
 
@@ -31,7 +32,9 @@
         </div>
     </div>
 
+    <script src="assets/leaflet/leaflet.js"></script>
     <script src="script.js"></script>
+    <script src="kaart.js"></script>
 </body>
 
 </html>
