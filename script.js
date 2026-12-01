@@ -1,13 +1,5 @@
-// prototype 2: punten in de film
-
-const punten = [
-    { nr: '1', titel: 'Gaardbrug', tijd: 47, lat: 52.089199, lng: 5.121168, tekst: 'De Gaardbrug is genoemd naar de tuin van de bisschop: de "gaard".' },
-    //{ nr: '1a', titel: 'Werven en werfkelders', tijd: 59, lat: 52.089492, lng: 5.120977, tekst: 'Handelaren bewaarden hun spullen in de kelders onder de straat.' },
-    { nr: '2', titel: 'Maartensbrug', tijd: 96, lat: 52.090393, lng: 5.120388, tekst: 'De oudste brug over de Oudegracht. De eerste stenen brug is uit 1404.' },
-    //{ nr: '2a', titel: 'Vismarkt', tijd: 107, lat: 52.090726, lng: 5.120283, tekst: 'De oudste markt van Utrecht. Hier wordt al eeuwen vis verkocht.' },
-    { nr: '3', titel: 'Kalisbrug', tijd: 112, lat: 52.090878, lng: 5.120236, tekst: 'Op deze brug werd vroeger vis verkocht.' },
-    { nr: '4', titel: 'Stadhuisbrug', tijd: 142, lat: 52.09156, lng: 5.119613, tekst: 'Het stadhuis staat direct aan deze brug.' },
-];
+// de punten in de film
+// punten komt uit de database (zie index.php)
 
 const film = document.getElementById('film');
 const lijst = document.getElementById('punten');
@@ -17,7 +9,7 @@ const tekst = document.getElementById('tekst');
 // een knop voor elk punt
 punten.forEach((punt) => {
     const knop = document.createElement('button');
-    knop.textContent = punt.nr;
+    knop.textContent = punt.nummer;
     knop.title = punt.titel;
     knop.addEventListener('click', () => gaNaar(punt));
     punt.knop = knop;
@@ -50,7 +42,7 @@ film.addEventListener('seeking', () => {
 // tekst van het punt laten zien en de knop oplichten
 function toon(punt) {
     titel.textContent = punt.titel;
-    tekst.textContent = punt.tekst;
+    tekst.textContent = punt.tekst_kort;
 
     punten.forEach((p) => p.knop.classList.remove('actief'));
     punt.knop.classList.add('actief');

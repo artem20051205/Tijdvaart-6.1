@@ -1,5 +1,5 @@
 // de kaart met de punten en de boot (Leaflet)
-// film, punten en gaNaar() komen uit script.js
+// film en gaNaar() komen uit script.js, punten komt uit index.php
 
 const kaart = L.map('kaart');
 
@@ -18,7 +18,7 @@ kaart.fitBounds(lijn.getBounds(), { padding: [30, 30] });
 
 // een rondje voor elk punt
 punten.forEach((punt) => {
-    const icoon = L.divIcon({ className: 'kaart-punt', html: punt.nr, iconSize: [36, 36] });
+    const icoon = L.divIcon({ className: 'kaart-punt', html: punt.nummer, iconSize: [36, 36] });
     const marker = L.marker([punt.lat, punt.lng], { icon: icoon, title: punt.titel }).addTo(kaart);
     marker.on('click', () => gaNaar(punt));
 });

@@ -1,3 +1,8 @@
+<?php
+require_once __DIR__ . '/includes/db.php';
+
+$punten = haal_punten($pdo);
+?>
 <!DOCTYPE html>
 <html lang="nl">
 
@@ -33,8 +38,12 @@
     </div>
 
     <script src="assets/leaflet/leaflet.js"></script>
-    <script src="script.js"></script>
-    <script src="kaart.js"></script>
+    <script>
+        // de punten van php naar javascript
+        const punten = <?= json_encode($punten, JSON_HEX_TAG) ?>;
+    </script>
+    <script src="script.js?v=2"></script>
+    <script src="kaart.js?v=2"></script>
 </body>
 
 </html>

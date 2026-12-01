@@ -1,0 +1,53 @@
+body {
+    max-width: 800px;
+    margin: 30px auto;
+    padding: 0 20px;
+    font-family: Arial, sans-serif;
+}
+
+h1 {
+    color: #d72f19;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 10px;
+    border-bottom: 1px solid #ccc;
+    text-align: left;
+}
+
+.acties {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.formulier {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+input,
+textarea,
+button {
+    padding: 10px;
+    font: inherit;
+}
+
+button {
+    border: none;
+    background-color: #d72f19;
+    color: white;
+    cursor: pointer;
+}
+
+.fout {
+    color: #d72f19;
+    font-weight: bold;
+}
