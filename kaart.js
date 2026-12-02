@@ -18,7 +18,7 @@ kaart.fitBounds(lijn.getBounds(), { padding: [30, 30] });
 
 // een rondje voor elk punt
 punten.forEach((punt) => {
-    const icoon = L.divIcon({ className: 'kaart-punt', html: punt.nummer, iconSize: [36, 36] });
+    const icoon = L.divIcon({ className: 'kaart-punt', html: punt.nummer, iconSize: [48, 48] }); // groot genoeg voor een vinger
     const marker = L.marker([punt.lat, punt.lng], { icon: icoon, title: punt.titel }).addTo(kaart);
     marker.on('click', () => gaNaar(punt));
 });

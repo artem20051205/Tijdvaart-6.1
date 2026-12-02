@@ -17,22 +17,31 @@ $punten = haal_punten($pdo);
 <body>
     <header class="kop">
         <h1>Tijdvaart</h1>
-        <p>Vaar mee over de Oudegracht in 1929</p>
+        <p data-woord="ondertitel">Vaar mee over de Oudegracht in 1929</p>
+        <button class="taal" id="taal">English</button>
     </header>
 
     <div class="container">
         <div class="videodiv">
             <div class="beeld">
-                <video id="film" src="assets/film-1929.mp4" controls></video>
+                <!-- geen controls: we maken eigen, grote knoppen (zie bediening.js) -->
+                <video id="film" src="assets/film-1929.mp4" playsinline></video>
 
                 <!-- toen en nu: de foto van nu ligt over de film -->
                 <div class="vergelijk" id="vergelijk" hidden>
                     <img id="nu-foto" src="" alt="Dezelfde plek nu">
                     <div class="lijn"></div>
                     <span class="label label-toen">1929</span>
-                    <span class="label label-nu">Nu</span>
-                    <button class="verder" id="verder">Verder varen ▶</button>
+                    <span class="label label-nu" data-woord="nu">Nu</span>
+                    <button class="verder" id="verder" data-woord="verder">Verder varen ▶</button>
                 </div>
+            </div>
+
+            <!-- eigen knoppen voor de film -->
+            <div class="bediening">
+                <button class="speel" id="speel" aria-label="Afspelen / pauze">▶</button>
+                <input class="tijdlijn" id="tijdlijn" type="range" min="0" max="183" step="0.1" value="0" aria-label="Tijd in de film">
+                <span class="tijd" id="tijd">0:00</span>
             </div>
         </div>
 
@@ -53,9 +62,12 @@ $punten = haal_punten($pdo);
         // de punten van php naar javascript
         const punten = <?= json_encode($punten, JSON_HEX_TAG) ?>;
     </script>
-    <script src="script.js?v=3"></script>
-    <script src="kaart.js?v=3"></script>
-    <script src="vergelijk.js?v=1"></script>
+    <script src="script.js?v=4"></script>
+    <script src="kaart.js?v=4"></script>
+    <script src="vergelijk.js?v=2"></script>
+    <script src="taal.js?v=1"></script>
+    <script src="bediening.js?v=1"></script>
+    <script src="reset.js?v=1"></script>
 </body>
 
 </html>

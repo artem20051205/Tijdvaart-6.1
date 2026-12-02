@@ -18,30 +18,37 @@ $pdo->exec("
     )
 ");
 
+// nieuwe kolommen erbij (voor een database die al bestond)
+// foto = foto van nu, titel_en en tekst_kort_en = Engels
+$kolommen = $pdo->query('PRAGMA table_info(punten)')->fetchAll(PDO::FETCH_COLUMN, 1);
+
+foreach (['foto', 'titel_en', 'tekst_kort_en'] as $kolom) {
+    if (!in_array($kolom, $kolommen)) {
+        $pdo->exec("ALTER TABLE punten ADD COLUMN $kolom TEXT NOT NULL DEFAULT ''");
+    }
+}
+
 // is de tabel leeg? dan de eerste punten erin zetten
 $aantal = $pdo->query('SELECT COUNT(*) FROM punten')->fetchColumn();
 
 if ($aantal == 0) {
     $startpunten = [
-        ['1', 'Gaardbrug', 47, 52.089199, 5.121168, 'De Gaardbrug is genoemd naar de tuin van de bisschop: de "gaard".'],
+        ['1', 'Gaardbrug', 47, 52.089199, 5.121168, 'De Gaardbrug is genoemd naar de tuin van de bisschop: de "gaard".',
+            'Gaard Bridge', 'The Gaard Bridge is named after the garden of the bishop: the "gaard".'],
         //['1a', 'Werven en werfkelders', 59, 52.089492, 5.120977, 'Handelaren bewaarden hun spullen in de kelders onder de straat.'],
-        ['2', 'Maartensbrug', 96, 52.090393, 5.120388, 'De oudste brug over de Oudegracht. De eerste stenen brug is uit 1404.'],
+        ['2', 'Maartensbrug', 96, 52.090393, 5.120388, 'De oudste brug over de Oudegracht. De eerste stenen brug is uit 1404.',
+            'Maartens Bridge', 'The oldest bridge over the Oudegracht. The first stone bridge dates from 1404.'],
         //['2a', 'Vismarkt', 107, 52.090726, 5.120283, 'De oudste markt van Utrecht. Hier wordt al eeuwen vis verkocht.'],
-        ['3', 'Kalisbrug', 112, 52.090878, 5.120236, 'Op deze brug werd vroeger vis verkocht.'],
-        ['4', 'Stadhuisbrug', 142, 52.09156, 5.119613, 'Het stadhuis staat direct aan deze brug.'],
+        ['3', 'Kalisbrug', 112, 52.090878, 5.120236, 'Op deze brug werd vroeger vis verkocht.',
+            'Kalis Bridge', 'Fish used to be sold on this bridge.'],
+        ['4', 'Stadhuisbrug', 142, 52.09156, 5.119613, 'Het stadhuis staat direct aan deze brug.',
+            'City Hall Bridge', 'The city hall stands right next to this bridge.'],
     ];
 
-    $stmt = $pdo->prepare('INSERT INTO punten (nummer, titel, tijd, lat, lng, tekst_kort) VALUES (?, ?, ?, ?, ?, ?)');
+    $stmt = $pdo->prepare('INSERT INTO punten (nummer, titel, tijd, lat, lng, tekst_kort, titel_en, tekst_kort_en) VALUES (?, ?, ?, ?, ?, ?, ?, ?)');
     foreach ($startpunten as $punt) {
         $stmt->execute($punt);
     }
-}
-
-// nieuwe kolom voor de foto van nu (voor een database die al bestond)
-$kolommen = $pdo->query('PRAGMA table_info(punten)')->fetchAll(PDO::FETCH_COLUMN, 1);
-
-if (!in_array('foto', $kolommen)) {
-    $pdo->exec("ALTER TABLE punten ADD COLUMN foto TEXT NOT NULL DEFAULT ''");
 }
 
 // tabel voor de beheerders (wie mag inloggen)

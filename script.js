@@ -6,6 +6,9 @@ const lijst = document.getElementById('punten');
 const titel = document.getElementById('titel');
 const tekst = document.getElementById('tekst');
 
+// het punt waar de boot nu is (null = nog voor het eerste punt)
+let huidigPunt = null;
+
 // een knop voor elk punt
 punten.forEach((punt) => {
     const knop = document.createElement('button');
@@ -44,27 +47,26 @@ film.addEventListener('seeking', () => {
 });
 
 // tekst van het punt laten zien en de knop oplichten
+// titelVan(), tekstVan() en woorden komen uit taal.js
 function toon(punt) {
-    titel.textContent = punt.titel;
-    tekst.textContent = punt.tekst_kort;
+    huidigPunt = punt;
+    punten.forEach((p) => p.knop.classList.toggle('actief', p === punt));
 
-    punten.forEach((p) => p.knop.classList.remove('actief'));
-    punt.knop.classList.add('actief');
+    // nog geen punt: de welkomsttekst
+    if (!punt) {
+        titel.textContent = woorden[taal].welkom;
+        tekst.textContent = woorden[taal].uitleg;
+        return;
+    }
+
+    titel.textContent = titelVan(punt);
+    tekst.textContent = tekstVan(punt);
 }
 
-// bij een punt in de film: tekst veranderen
+// bij een nieuw punt in de film: tekst veranderen
 film.addEventListener('timeupdate', () => {
     autostop();
 
-    const t = film.currentTime;
-    const punt = punten.filter((p) => p.tijd <= t).pop();
-
-    if (punt && titel.textContent !== punt.titel) toon(punt);
-
-    // terug naar het begin: welkomsttekst weer laten zien
-    if (!punt && titel.textContent !== 'Welkom aan boord') {
-        titel.textContent = 'Welkom aan boord';
-        tekst.textContent = 'Druk op play of kies een punt.';
-        punten.forEach((p) => p.knop.classList.remove('actief'));
-    }
+    const punt = punten.filter((p) => p.tijd <= film.currentTime).pop() || null;
+    if (punt !== huidigPunt) toon(punt);
 });
