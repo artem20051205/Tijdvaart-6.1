@@ -12,7 +12,7 @@ Datum: 17 november 2026
 ## Technieken
 
 | Wat                   | Techniek                  |
-|                       |                           |
+|-----------------------|---------------------------|
 | Website               | HTML, CSS & JavaScript    |
 | CMS                   | PHP                       |
 | Database              | SQLite                    |

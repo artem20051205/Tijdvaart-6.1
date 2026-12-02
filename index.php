@@ -22,7 +22,18 @@ $punten = haal_punten($pdo);
 
     <div class="container">
         <div class="videodiv">
-            <video id="film" src="assets/film-1929.mp4" controls></video>
+            <div class="beeld">
+                <video id="film" src="assets/film-1929.mp4" controls></video>
+
+                <!-- toen en nu: de foto van nu ligt over de film -->
+                <div class="vergelijk" id="vergelijk" hidden>
+                    <img id="nu-foto" src="" alt="Dezelfde plek nu">
+                    <div class="lijn"></div>
+                    <span class="label label-toen">1929</span>
+                    <span class="label label-nu">Nu</span>
+                    <button class="verder" id="verder">Verder varen ▶</button>
+                </div>
+            </div>
         </div>
 
         <div class="kaartdiv">
@@ -42,8 +53,9 @@ $punten = haal_punten($pdo);
         // de punten van php naar javascript
         const punten = <?= json_encode($punten, JSON_HEX_TAG) ?>;
     </script>
-    <script src="script.js?v=2"></script>
-    <script src="kaart.js?v=2"></script>
+    <script src="script.js?v=3"></script>
+    <script src="kaart.js?v=3"></script>
+    <script src="vergelijk.js?v=1"></script>
 </body>
 
 </html>

@@ -1,0 +1,4 @@
+# in deze map staan alleen foto's: geen php uitvoeren
+<FilesMatch "\.(php|phtml|phar)$">
+    Require all denied
+</FilesMatch>

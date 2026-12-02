@@ -37,10 +37,77 @@ if ($aantal == 0) {
     }
 }
 
+// nieuwe kolom voor de foto van nu (voor een database die al bestond)
+$kolommen = $pdo->query('PRAGMA table_info(punten)')->fetchAll(PDO::FETCH_COLUMN, 1);
+
+if (!in_array('foto', $kolommen)) {
+    $pdo->exec("ALTER TABLE punten ADD COLUMN foto TEXT NOT NULL DEFAULT ''");
+}
+
+// tabel voor de beheerders (wie mag inloggen)
+$pdo->exec("
+    CREATE TABLE IF NOT EXISTS beheerders (
+        id              INTEGER PRIMARY KEY AUTOINCREMENT,
+        gebruikersnaam  TEXT NOT NULL UNIQUE,
+        wachtwoord_hash TEXT NOT NULL
+    )
+");
+
+// nog geen beheerders? dan de eerste maken met de gegevens uit config.php
+$aantal = $pdo->query('SELECT COUNT(*) FROM beheerders')->fetchColumn();
+
+if ($aantal == 0) {
+    if (file_exists(__DIR__ . '/config.php')) {
+        require __DIR__ . '/config.php';
+    } else {
+        require __DIR__ . '/config.voorbeeld.php';
+    }
+
+    $stmt = $pdo->prepare('INSERT INTO beheerders (gebruikersnaam, wachtwoord_hash) VALUES (?, ?)');
+    $stmt->execute([$eerste_beheerder, password_hash($eerste_wachtwoord, PASSWORD_DEFAULT)]);
+}
+
 // alle punten, op volgorde van de film
 function haal_punten($pdo)
 {
     return $pdo->query('SELECT * FROM punten ORDER BY tijd')->fetchAll();
+}
+
+// een geuploade foto controleren en in de map uploads zetten
+// geeft het pad terug (bijvoorbeeld uploads/nu-65a1f.jpg) of een foutmelding
+function sla_foto_op($bestand)
+{
+    if ($bestand['error'] !== UPLOAD_ERR_OK) {
+        return ['', 'Het uploaden is mislukt. Is de foto groter dan 5 MB?'];
+    }
+    if ($bestand['size'] > 5 * 1024 * 1024) {
+        return ['', 'De foto mag maximaal 5 MB zijn.'];
+    }
+
+    // echt kijken wat voor bestand het is (niet de naam vertrouwen)
+    $soorten = [IMAGETYPE_JPEG => 'jpg', IMAGETYPE_PNG => 'png', IMAGETYPE_WEBP => 'webp'];
+    $info = @getimagesize($bestand['tmp_name']);
+
+    if (!$info || !isset($soorten[$info[2]])) {
+        return ['', 'Alleen JPG, PNG of WEBP.'];
+    }
+
+    // een eigen, nieuwe naam, zodat niemand een bestand kan overschrijven
+    $pad = 'uploads/nu-' . bin2hex(random_bytes(6)) . '.' . $soorten[$info[2]];
+
+    if (!move_uploaded_file($bestand['tmp_name'], __DIR__ . '/../' . $pad)) {
+        return ['', 'De foto kon niet worden opgeslagen.'];
+    }
+
+    return [$pad, ''];
+}
+
+// een oude foto weggooien (alleen bestanden in uploads/)
+function gooi_foto_weg($pad)
+{
+    if ($pad && str_starts_with($pad, 'uploads/') && is_file(__DIR__ . '/../' . $pad)) {
+        unlink(__DIR__ . '/../' . $pad);
+    }
 }
 
 // tekst veilig in html zetten

@@ -21,6 +21,7 @@ function gaNaar(punt) {
     film.currentTime = punt.tijd;
     film.pause();
     toon(punt);
+    toonVergelijk(punt); // uit vergelijk.js
 }
 
 // automatisch pauzeren als de film bij een punt komt
@@ -29,8 +30,11 @@ let laatsteTijd = 0;
 function autostop() {
     if (film.seeking) return;
     const t = film.currentTime;
-    const bereikt = punten.some((p) => laatsteTijd < p.tijd && p.tijd <= t);
-    if (bereikt) film.pause();
+    const bereikt = punten.find((p) => laatsteTijd < p.tijd && p.tijd <= t);
+    if (bereikt) {
+        film.pause();
+        toonVergelijk(bereikt); // 1929 en nu vergelijken
+    }
     laatsteTijd = t;
 }
 

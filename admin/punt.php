@@ -1,13 +1,13 @@
 <?php
 // een punt toevoegen of bewerken
 // punt.php = nieuw punt, punt.php?id=3 = punt 3 bewerken
-require_once __DIR__ . '/../includes/db.php';
+require_once __DIR__ . '/../includes/login-check.php';
 
 $id = (int) ($_GET['id'] ?? 0);
 $fout = '';
 
 // een leeg punt voor een leeg formulier
-$punt = ['nummer' => '', 'titel' => '', 'tijd' => '', 'lat' => '', 'lng' => '', 'tekst_kort' => ''];
+$punt = ['nummer' => '', 'titel' => '', 'tijd' => '', 'lat' => '', 'lng' => '', 'tekst_kort' => '', 'foto' => ''];
 
 // bewerken: het punt uit de database halen
 if ($id) {
@@ -34,17 +34,36 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $fout = 'Seconde, lat en lng moeten getallen zijn.';
     }
 
+    // een nieuwe foto gekozen? die opslaan
+    $oudeFoto = $punt['foto'];
+    $nieuweFoto = '';
+
+    if ($fout === '' && ($_FILES['foto']['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_NO_FILE) {
+        [$nieuweFoto, $fout] = sla_foto_op($_FILES['foto']);
+    }
+
+    if ($nieuweFoto) {
+        $punt['foto'] = $nieuweFoto;
+    } elseif (isset($_POST['foto_weg'])) {
+        $punt['foto'] = '';
+    }
+
     // opslaan
     if ($fout === '') {
-        $waarden = [$punt['nummer'], $punt['titel'], $punt['tijd'], $punt['lat'], $punt['lng'], $punt['tekst_kort']];
+        $waarden = [$punt['nummer'], $punt['titel'], $punt['tijd'], $punt['lat'], $punt['lng'], $punt['tekst_kort'], $punt['foto']];
 
         if ($id) {
-            $stmt = $pdo->prepare('UPDATE punten SET nummer = ?, titel = ?, tijd = ?, lat = ?, lng = ?, tekst_kort = ? WHERE id = ?');
+            $stmt = $pdo->prepare('UPDATE punten SET nummer = ?, titel = ?, tijd = ?, lat = ?, lng = ?, tekst_kort = ?, foto = ? WHERE id = ?');
             $waarden[] = $id;
         } else {
-            $stmt = $pdo->prepare('INSERT INTO punten (nummer, titel, tijd, lat, lng, tekst_kort) VALUES (?, ?, ?, ?, ?, ?)');
+            $stmt = $pdo->prepare('INSERT INTO punten (nummer, titel, tijd, lat, lng, tekst_kort, foto) VALUES (?, ?, ?, ?, ?, ?, ?)');
         }
         $stmt->execute($waarden);
+
+        // de oude foto is niet meer nodig
+        if ($oudeFoto !== $punt['foto']) {
+            gooi_foto_weg($oudeFoto);
+        }
 
         header('Location: punten.php');
         exit;
@@ -68,7 +87,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <p class="fout"><?= e($fout) ?></p>
     <?php endif; ?>
 
-    <form method="post" class="formulier">
+    <!-- enctype is nodig om een bestand mee te sturen -->
+    <form method="post" class="formulier" enctype="multipart/form-data">
         <label for="nummer">Nummer</label>
         <input id="nummer" name="nummer" value="<?= e($punt['nummer']) ?>" required>
 
@@ -86,6 +106,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         <label for="tekst_kort">Tekst</label>
         <textarea id="tekst_kort" name="tekst_kort" rows="4"><?= e($punt['tekst_kort']) ?></textarea>
+
+        <label for="foto">Foto van nu (4:3, vanaf dezelfde plek als in de film)</label>
+        <?php if ($punt['foto']): ?>
+            <img src="../<?= e($punt['foto']) ?>" alt="Foto van nu" class="voorbeeld">
+            <label><input type="checkbox" name="foto_weg"> Foto weghalen</label>
+        <?php endif; ?>
+        <input id="foto" name="foto" type="file" accept="image/jpeg,image/png,image/webp">
 
         <button>Opslaan</button>
         <a href="punten.php">Terug</a>

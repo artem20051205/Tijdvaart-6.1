@@ -6,3 +6,6 @@ uploads/*
 
 # de film is te groot voor GitHub (96 MB)
 assets/*.mp4
+
+# eigen wachtwoord
+includes/config.php
