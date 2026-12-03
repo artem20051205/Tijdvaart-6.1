@@ -7,7 +7,7 @@ $id = (int) ($_GET['id'] ?? 0);
 $fout = '';
 
 // een leeg punt voor een leeg formulier
-$punt = ['nummer' => '', 'titel' => '', 'tijd' => '', 'lat' => '', 'lng' => '', 'tekst_kort' => '', 'titel_en' => '', 'tekst_kort_en' => '', 'foto' => ''];
+$punt = ['nummer' => '', 'titel' => '', 'tijd' => '', 'lat' => '', 'lng' => '', 'tekst_kort' => '', 'titel_en' => '', 'tekst_kort_en' => '', 'tekst_lang' => '', 'tekst_lang_en' => '', 'foto' => ''];
 
 // bewerken: het punt uit de database halen
 if ($id) {
@@ -23,7 +23,7 @@ if ($id) {
 // op opslaan gedrukt
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // wat is ingevuld in het punt zetten
-    foreach (['nummer', 'titel', 'tijd', 'lat', 'lng', 'tekst_kort', 'titel_en', 'tekst_kort_en'] as $veld) {
+    foreach (['nummer', 'titel', 'tijd', 'lat', 'lng', 'tekst_kort', 'titel_en', 'tekst_kort_en', 'tekst_lang', 'tekst_lang_en'] as $veld) {
         $punt[$veld] = trim($_POST[$veld] ?? '');
     }
 
@@ -50,13 +50,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     // opslaan
     if ($fout === '') {
-        $waarden = [$punt['nummer'], $punt['titel'], $punt['tijd'], $punt['lat'], $punt['lng'], $punt['tekst_kort'], $punt['titel_en'], $punt['tekst_kort_en'], $punt['foto']];
+        $waarden = [$punt['nummer'], $punt['titel'], $punt['tijd'], $punt['lat'], $punt['lng'], $punt['tekst_kort'], $punt['titel_en'], $punt['tekst_kort_en'], $punt['tekst_lang'], $punt['tekst_lang_en'], $punt['foto']];
 
         if ($id) {
-            $stmt = $pdo->prepare('UPDATE punten SET nummer = ?, titel = ?, tijd = ?, lat = ?, lng = ?, tekst_kort = ?, titel_en = ?, tekst_kort_en = ?, foto = ? WHERE id = ?');
+            $stmt = $pdo->prepare('UPDATE punten SET nummer = ?, titel = ?, tijd = ?, lat = ?, lng = ?, tekst_kort = ?, titel_en = ?, tekst_kort_en = ?, tekst_lang = ?, tekst_lang_en = ?, foto = ? WHERE id = ?');
             $waarden[] = $id;
         } else {
-            $stmt = $pdo->prepare('INSERT INTO punten (nummer, titel, tijd, lat, lng, tekst_kort, titel_en, tekst_kort_en, foto) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)');
+            $stmt = $pdo->prepare('INSERT INTO punten (nummer, titel, tijd, lat, lng, tekst_kort, titel_en, tekst_kort_en, tekst_lang, tekst_lang_en, foto) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)');
         }
         $stmt->execute($waarden);
 
@@ -89,6 +89,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     <!-- enctype is nodig om een bestand mee te sturen -->
     <form method="post" class="formulier" enctype="multipart/form-data">
+        <?= csrf_veld() ?>
         <label for="nummer">Nummer</label>
         <input id="nummer" name="nummer" value="<?= e($punt['nummer']) ?>" required>
 
@@ -104,15 +105,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <label for="lng">Lng</label>
         <input id="lng" name="lng" type="number" step="any" value="<?= e($punt['lng']) ?>" required>
 
-        <label for="tekst_kort">Tekst</label>
+        <label for="tekst_kort">Korte tekst (een of twee zinnen)</label>
         <textarea id="tekst_kort" name="tekst_kort" rows="4"><?= e($punt['tekst_kort']) ?></textarea>
+
+        <label for="tekst_lang">Meer uit het archief (lange tekst, een witregel = nieuwe alinea)</label>
+        <textarea id="tekst_lang" name="tekst_lang" rows="8"><?= e($punt['tekst_lang']) ?></textarea>
 
         <!-- Engels: leeg laten mag, dan ziet de bezoeker het Nederlands -->
         <label for="titel_en">Titel (Engels)</label>
         <input id="titel_en" name="titel_en" value="<?= e($punt['titel_en']) ?>">
 
-        <label for="tekst_kort_en">Tekst (Engels)</label>
+        <label for="tekst_kort_en">Korte tekst (Engels)</label>
         <textarea id="tekst_kort_en" name="tekst_kort_en" rows="4"><?= e($punt['tekst_kort_en']) ?></textarea>
+
+        <label for="tekst_lang_en">Meer uit het archief (Engels)</label>
+        <textarea id="tekst_lang_en" name="tekst_lang_en" rows="8"><?= e($punt['tekst_lang_en']) ?></textarea>
 
         <label for="foto">Foto van nu (4:3, vanaf dezelfde plek als in de film)</label>
         <?php if ($punt['foto']): ?>
@@ -123,6 +130,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         <button>Opslaan</button>
         <a href="punten.php">Terug</a>
+        <?php if ($id): ?>
+            <a href="archief.php?punt=<?= $id ?>">Foto's uit het archief bij dit punt</a>
+        <?php endif; ?>
     </form>
 </body>
 

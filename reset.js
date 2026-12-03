@@ -11,8 +11,16 @@ function opnieuwBeginnen() {
         return;
     }
 
+    // het startscherm staat er al: niets te doen
+    if (!start.hidden) {
+        startWekker();
+        return;
+    }
+
     film.currentTime = 0;
     vergelijk.hidden = true; // uit vergelijk.js
+    sluitVensters(); // uit archief.js
+    toonStart(); // uit start.js
     zetTaal('nl'); // uit taal.js
     toon(null); // uit script.js
     kaart.fitBounds(lijn.getBounds(), { padding: [30, 30] }); // uit kaart.js

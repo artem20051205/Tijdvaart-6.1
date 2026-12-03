@@ -3,6 +3,7 @@
 require_once __DIR__ . '/../includes/login-check.php';
 
 $punten = haal_punten($pdo);
+$archief = haal_archief($pdo);
 ?>
 <!DOCTYPE html>
 <html lang="nl">
@@ -18,9 +19,14 @@ $punten = haal_punten($pdo);
     <h1>Punten</h1>
     <p>
         <a href="punt.php">Nieuw punt</a> |
-        <a href="../index.php">Bekijk de website</a> |
-        <a href="logout.php">Uitloggen (<?= e($_SESSION['beheerder']) ?>)</a>
+        <a href="../index.php">Bekijk de website</a>
     </p>
+
+    <form method="post" action="logout.php" class="uitloggen">
+        <?= csrf_veld() ?>
+        Ingelogd als <?= e($_SESSION['beheerder']) ?>
+        <button>Uitloggen</button>
+    </form>
 
     <table>
         <tr>
@@ -42,12 +48,16 @@ $punten = haal_punten($pdo);
                         -
                     <?php endif; ?>
                 </td>
-                <td class="acties">
-                    <a href="punt.php?id=<?= $punt['id'] ?>">Bewerken</a>
-                    <form method="post" action="verwijder.php" onsubmit="return confirm('Dit punt verwijderen?')">
-                        <input type="hidden" name="id" value="<?= $punt['id'] ?>">
-                        <button>Verwijderen</button>
-                    </form>
+                <td>
+                    <div class="acties">
+                        <a href="punt.php?id=<?= $punt['id'] ?>">Bewerken</a>
+                        <a href="archief.php?punt=<?= $punt['id'] ?>">Archief (<?= count($archief[$punt['id']] ?? []) ?>)</a>
+                        <form method="post" action="verwijder.php" onsubmit="return confirm('Dit punt verwijderen?')">
+                            <?= csrf_veld() ?>
+                            <input type="hidden" name="id" value="<?= $punt['id'] ?>">
+                            <button>Verwijderen</button>
+                        </form>
+                    </div>
                 </td>
             </tr>
         <?php endforeach; ?>

@@ -68,3 +68,33 @@ button {
     width: 100%;
     max-width: 400px;
 }
+
+/* uitloggen bovenaan */
+.uitloggen {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+/* foto's uit het archief */
+.archief-lijst {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.archief-lijst figure {
+    margin: 0;
+}
+
+.archief-lijst img {
+    width: 100%;
+    display: block;
+}
+
+.archief-lijst figcaption {
+    margin: 6px 0;
+    font-size: 14px;
+}

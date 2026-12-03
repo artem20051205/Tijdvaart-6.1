@@ -35,6 +35,7 @@ In het CMS log je in. Daar kies je per punt het moment in de film, de plek op de
 ## Database
 
 Tabel `punten`: titel, tijd, plek, teksten (NL en EN) en foto.
+Tabel `archief_beelden`: oude foto's bij een punt, met omschrijving, maker en link naar het archief.
 Tabel `beheerders`: gebruikersnaam en wachtwoord.
 
 ## Veiligheid en toegankelijkheid

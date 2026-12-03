@@ -51,6 +51,7 @@ film.addEventListener('seeking', () => {
 function toon(punt) {
     huidigPunt = punt;
     punten.forEach((p) => p.knop.classList.toggle('actief', p === punt));
+    zetMeerKnop(punt); // uit archief.js
 
     // nog geen punt: de welkomsttekst
     if (!punt) {

@@ -1,8 +1,6 @@
 <?php
 // inloggen voor de beheerders
-require_once __DIR__ . '/../includes/db.php';
-
-session_start();
+require_once __DIR__ . '/../includes/sessie.php';
 
 $fout = '';
 
@@ -52,6 +50,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <?php endif; ?>
 
     <form method="post" class="formulier">
+        <?= csrf_veld() ?>
         <label for="gebruikersnaam">Gebruikersnaam</label>
         <input id="gebruikersnaam" name="gebruikersnaam" value="<?= e($naam ?? '') ?>" autocomplete="username" required>
 

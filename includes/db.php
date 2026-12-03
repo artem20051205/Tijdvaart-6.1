@@ -19,10 +19,10 @@ $pdo->exec("
 ");
 
 // nieuwe kolommen erbij (voor een database die al bestond)
-// foto = foto van nu, titel_en en tekst_kort_en = Engels
+// foto = foto van nu, tekst_lang = 'meer uit het archief', _en = Engels
 $kolommen = $pdo->query('PRAGMA table_info(punten)')->fetchAll(PDO::FETCH_COLUMN, 1);
 
-foreach (['foto', 'titel_en', 'tekst_kort_en'] as $kolom) {
+foreach (['foto', 'titel_en', 'tekst_kort_en', 'tekst_lang', 'tekst_lang_en'] as $kolom) {
     if (!in_array($kolom, $kolommen)) {
         $pdo->exec("ALTER TABLE punten ADD COLUMN $kolom TEXT NOT NULL DEFAULT ''");
     }
@@ -50,6 +50,18 @@ if ($aantal == 0) {
         $stmt->execute($punt);
     }
 }
+
+// tabel voor de oude foto's uit het archief, bij elk punt een paar
+$pdo->exec("
+    CREATE TABLE IF NOT EXISTS archief_beelden (
+        id           INTEGER PRIMARY KEY AUTOINCREMENT,
+        punt_id      INTEGER NOT NULL, -- bij welk punt de foto hoort
+        bestand      TEXT NOT NULL,    -- bijvoorbeeld uploads/archief-65a1f.jpg
+        omschrijving TEXT NOT NULL DEFAULT '',
+        maker        TEXT NOT NULL DEFAULT '',
+        bron         TEXT NOT NULL DEFAULT ''  -- link naar de foto op hetutrechtsarchief.nl
+    )
+");
 
 // tabel voor de beheerders (wie mag inloggen)
 $pdo->exec("
@@ -80,9 +92,21 @@ function haal_punten($pdo)
     return $pdo->query('SELECT * FROM punten ORDER BY tijd')->fetchAll();
 }
 
+// de foto's uit het archief van alle punten
+// geeft een lijst per punt: [punt_id => [foto, foto, ...]]
+function haal_archief($pdo)
+{
+    $lijst = [];
+    foreach ($pdo->query('SELECT * FROM archief_beelden ORDER BY id') as $foto) {
+        $lijst[$foto['punt_id']][] = $foto;
+    }
+    return $lijst;
+}
+
 // een geuploade foto controleren en in de map uploads zetten
+// $soort = 'nu' of 'archief', dat komt voor de naam van het bestand
 // geeft het pad terug (bijvoorbeeld uploads/nu-65a1f.jpg) of een foutmelding
-function sla_foto_op($bestand)
+function sla_foto_op($bestand, $soort = 'nu')
 {
     if ($bestand['error'] !== UPLOAD_ERR_OK) {
         return ['', 'Het uploaden is mislukt. Is de foto groter dan 5 MB?'];
@@ -100,7 +124,7 @@ function sla_foto_op($bestand)
     }
 
     // een eigen, nieuwe naam, zodat niemand een bestand kan overschrijven
-    $pad = 'uploads/nu-' . bin2hex(random_bytes(6)) . '.' . $soorten[$info[2]];
+    $pad = 'uploads/' . $soort . '-' . bin2hex(random_bytes(6)) . '.' . $soorten[$info[2]];
 
     if (!move_uploaded_file($bestand['tmp_name'], __DIR__ . '/../' . $pad)) {
         return ['', 'De foto kon niet worden opgeslagen.'];
