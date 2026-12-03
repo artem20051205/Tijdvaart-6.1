@@ -1,25 +1,35 @@
 <?php
-// een punt verwijderen
-require_once __DIR__ . '/../includes/login-check.php';
+// punt verwijderen (alleen via een formulier met POST)
+require_once __DIR__ . '/../includes/auth.php';
+vereis_login();
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $id = (int) ($_POST['id'] ?? 0);
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    header('Location: punten.php');
+    exit;
+}
+controleer_csrf();
 
-    // eerst de foto van het punt opzoeken en weggooien
-    $stmt = $pdo->prepare('SELECT foto FROM punten WHERE id = ?');
-    $stmt->execute([$id]);
-    gooi_foto_weg($stmt->fetchColumn());
+$id = (int) ($_POST['id'] ?? 0);
+$stmt = $pdo->prepare('SELECT * FROM punten WHERE id = :id');
+$stmt->execute([':id' => $id]);
+$punt = $stmt->fetch();
 
-    // ook de foto's uit het archief van dit punt weggooien
-    $stmt = $pdo->prepare('SELECT bestand FROM archief_beelden WHERE punt_id = ?');
-    $stmt->execute([$id]);
-    foreach ($stmt->fetchAll(PDO::FETCH_COLUMN) as $bestand) {
-        gooi_foto_weg($bestand);
+if ($punt) {
+    // eerst de foto's uit het archief van dit punt weggooien
+    $beelden = $pdo->prepare('SELECT bestand FROM archief_beelden WHERE punt_id = :id');
+    $beelden->execute([':id' => $id]);
+    foreach ($beelden->fetchAll(PDO::FETCH_COLUMN) as $bestand) {
+        $pad = $config['uploads'] . '/archief/' . basename($bestand);
+        if (is_file($pad)) unlink($pad);
     }
-    $pdo->prepare('DELETE FROM archief_beelden WHERE punt_id = ?')->execute([$id]);
-
-    $stmt = $pdo->prepare('DELETE FROM punten WHERE id = ?');
-    $stmt->execute([$id]);
+    $pdo->prepare('DELETE FROM archief_beelden WHERE punt_id = :id')->execute([':id' => $id]);
+    $pdo->prepare('DELETE FROM punten WHERE id = :id')->execute([':id' => $id]);
+    if ($punt['foto']) {
+        $pad = $config['uploads'] . '/' . basename($punt['foto']);
+        if (is_file($pad)) unlink($pad);
+    }
+    zet_melding('Punt "' . $punt['titel'] . '" is verwijderd.');
 }
 
 header('Location: punten.php');
+exit;

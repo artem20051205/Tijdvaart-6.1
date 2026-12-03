@@ -1,148 +1,125 @@
 <?php
-// verbinding met de database (sqlite)
+// database verbinding (sqlite via pdo)
+// bij de eerste keer worden de tabellen en de startpunten aangemaakt
 
-$pdo = new PDO('sqlite:' . __DIR__ . '/../data/tijdvaart.sqlite');
-$pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-$pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
+$config = require __DIR__ . '/config.php';
 
-// tabel maken als die er nog niet is
-$pdo->exec("
-    CREATE TABLE IF NOT EXISTS punten (
-        id         INTEGER PRIMARY KEY AUTOINCREMENT,
-        nummer     TEXT NOT NULL,
-        titel      TEXT NOT NULL,
-        tijd       REAL NOT NULL, -- seconde in de film
-        lat        REAL NOT NULL,
-        lng        REAL NOT NULL,
-        tekst_kort TEXT NOT NULL
-    )
-");
+try {
+    $pdo = new PDO('sqlite:' . $config['database']);
+    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+    $pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
+    $pdo->exec('PRAGMA foreign_keys = ON');
 
-// nieuwe kolommen erbij (voor een database die al bestond)
-// foto = foto van nu, tekst_lang = 'meer uit het archief', _en = Engels
-$kolommen = $pdo->query('PRAGMA table_info(punten)')->fetchAll(PDO::FETCH_COLUMN, 1);
+    $pdo->exec("
+        CREATE TABLE IF NOT EXISTS punten (
+            id              INTEGER PRIMARY KEY AUTOINCREMENT,
+            nummer          TEXT    NOT NULL DEFAULT '', -- zoals in het bronmateriaal: 1, 1a, 1b, 2 ...
+            titel           TEXT    NOT NULL,
+            tijd            REAL    NOT NULL,            -- seconde in de film
+            lat             REAL    NOT NULL,
+            lng             REAL    NOT NULL,
+            tekst_kort      TEXT    NOT NULL DEFAULT '', -- kort en simpel, ook voor kinderen
+            tekst_lang      TEXT    NOT NULL DEFAULT '', -- 'meer uit het archief'
+            titel_en        TEXT    NOT NULL DEFAULT '', -- engelse versie (mag leeg, dan nederlands)
+            tekst_kort_en   TEXT    NOT NULL DEFAULT '',
+            tekst_lang_en   TEXT    NOT NULL DEFAULT '',
+            foto            TEXT,                        -- bestandsnaam in /uploads
+            foto_auteur     TEXT    NOT NULL DEFAULT '',
+            foto_licentie   TEXT    NOT NULL DEFAULT '',
+            foto_bron       TEXT    NOT NULL DEFAULT '', -- link naar de bron (bv. wikimedia commons)
+            foto_schaal     REAL    NOT NULL DEFAULT 1,  -- uitlijnen van de foto over het filmbeeld
+            foto_x          REAL    NOT NULL DEFAULT 0,  -- in procenten
+            foto_y          REAL    NOT NULL DEFAULT 0,  -- in procenten
+            bijgewerkt      TEXT    NOT NULL DEFAULT CURRENT_TIMESTAMP
+        )
+    ");
 
-foreach (['foto', 'titel_en', 'tekst_kort_en', 'tekst_lang', 'tekst_lang_en'] as $kolom) {
-    if (!in_array($kolom, $kolommen)) {
-        $pdo->exec("ALTER TABLE punten ADD COLUMN $kolom TEXT NOT NULL DEFAULT ''");
-    }
-}
+    // foto's uit het archief bij een punt (meer per punt)
+    $pdo->exec("
+        CREATE TABLE IF NOT EXISTS archief_beelden (
+            id              INTEGER PRIMARY KEY AUTOINCREMENT,
+            punt_id         INTEGER NOT NULL REFERENCES punten(id) ON DELETE CASCADE,
+            bestand         TEXT    NOT NULL,            -- bestandsnaam in /uploads/archief
+            omschrijving    TEXT    NOT NULL DEFAULT '',
+            maker           TEXT    NOT NULL DEFAULT '',
+            bron            TEXT    NOT NULL DEFAULT '', -- link naar de foto op hetutrechtsarchief.nl
+            volgorde        INTEGER NOT NULL DEFAULT 1
+        )
+    ");
 
-// is de tabel leeg? dan de eerste punten erin zetten
-$aantal = $pdo->query('SELECT COUNT(*) FROM punten')->fetchColumn();
+    $pdo->exec("
+        CREATE TABLE IF NOT EXISTS beheerders (
+            id              INTEGER PRIMARY KEY AUTOINCREMENT,
+            gebruikersnaam  TEXT NOT NULL UNIQUE,
+            wachtwoord_hash TEXT NOT NULL
+        )
+    ");
 
-if ($aantal == 0) {
-    $startpunten = [
-        ['1', 'Gaardbrug', 47, 52.089199, 5.121168, 'De Gaardbrug is genoemd naar de tuin van de bisschop: de "gaard".',
-            'Gaard Bridge', 'The Gaard Bridge is named after the garden of the bishop: the "gaard".'],
-        //['1a', 'Werven en werfkelders', 59, 52.089492, 5.120977, 'Handelaren bewaarden hun spullen in de kelders onder de straat.'],
-        ['2', 'Maartensbrug', 96, 52.090393, 5.120388, 'De oudste brug over de Oudegracht. De eerste stenen brug is uit 1404.',
-            'Maartens Bridge', 'The oldest bridge over the Oudegracht. The first stone bridge dates from 1404.'],
-        //['2a', 'Vismarkt', 107, 52.090726, 5.120283, 'De oudste markt van Utrecht. Hier wordt al eeuwen vis verkocht.'],
-        ['3', 'Kalisbrug', 112, 52.090878, 5.120236, 'Op deze brug werd vroeger vis verkocht.',
-            'Kalis Bridge', 'Fish used to be sold on this bridge.'],
-        ['4', 'Stadhuisbrug', 142, 52.09156, 5.119613, 'Het stadhuis staat direct aan deze brug.',
-            'City Hall Bridge', 'The city hall stands right next to this bridge.'],
-    ];
-
-    $stmt = $pdo->prepare('INSERT INTO punten (nummer, titel, tijd, lat, lng, tekst_kort, titel_en, tekst_kort_en) VALUES (?, ?, ?, ?, ?, ?, ?, ?)');
-    foreach ($startpunten as $punt) {
-        $stmt->execute($punt);
-    }
-}
-
-// tabel voor de oude foto's uit het archief, bij elk punt een paar
-$pdo->exec("
-    CREATE TABLE IF NOT EXISTS archief_beelden (
-        id           INTEGER PRIMARY KEY AUTOINCREMENT,
-        punt_id      INTEGER NOT NULL, -- bij welk punt de foto hoort
-        bestand      TEXT NOT NULL,    -- bijvoorbeeld uploads/archief-65a1f.jpg
-        omschrijving TEXT NOT NULL DEFAULT '',
-        maker        TEXT NOT NULL DEFAULT '',
-        bron         TEXT NOT NULL DEFAULT ''  -- link naar de foto op hetutrechtsarchief.nl
-    )
-");
-
-// tabel voor de beheerders (wie mag inloggen)
-$pdo->exec("
-    CREATE TABLE IF NOT EXISTS beheerders (
-        id              INTEGER PRIMARY KEY AUTOINCREMENT,
-        gebruikersnaam  TEXT NOT NULL UNIQUE,
-        wachtwoord_hash TEXT NOT NULL
-    )
-");
-
-// nog geen beheerders? dan de eerste maken met de gegevens uit config.php
-$aantal = $pdo->query('SELECT COUNT(*) FROM beheerders')->fetchColumn();
-
-if ($aantal == 0) {
-    if (file_exists(__DIR__ . '/config.php')) {
-        require __DIR__ . '/config.php';
-    } else {
-        require __DIR__ . '/config.voorbeeld.php';
+    // oudere database: nieuwe kolommen toevoegen als ze er nog niet zijn
+    $kolommen = array_column($pdo->query('PRAGMA table_info(punten)')->fetchAll(), 'name');
+    foreach (['nummer', 'titel_en', 'tekst_kort_en', 'tekst_lang_en'] as $kolom) {
+        if (!in_array($kolom, $kolommen, true)) {
+            $pdo->exec("ALTER TABLE punten ADD COLUMN $kolom TEXT NOT NULL DEFAULT ''");
+        }
     }
 
-    $stmt = $pdo->prepare('INSERT INTO beheerders (gebruikersnaam, wachtwoord_hash) VALUES (?, ?)');
-    $stmt->execute([$eerste_beheerder, password_hash($eerste_wachtwoord, PASSWORD_DEFAULT)]);
+    // eerste beheerder aanmaken
+    if ((int) $pdo->query('SELECT COUNT(*) FROM beheerders')->fetchColumn() === 0) {
+        $stmt = $pdo->prepare('INSERT INTO beheerders (gebruikersnaam, wachtwoord_hash) VALUES (:g, :w)');
+        $stmt->execute([
+            ':g' => $config['standaard_admin']['gebruikersnaam'],
+            ':w' => password_hash($config['standaard_admin']['wachtwoord'], PASSWORD_DEFAULT),
+        ]);
+    }
+
+    // startpunten (alleen als de tabel nog leeg is).
+    // teksten en foto's uit het archief komen uit het bronmateriaal van Het Utrechts Archief
+    if ((int) $pdo->query('SELECT COUNT(*) FROM punten')->fetchColumn() === 0) {
+        $startpunten = json_decode(file_get_contents(__DIR__ . '/startpunten.json'), true);
+
+        $stmt = $pdo->prepare('
+            INSERT INTO punten (nummer, titel, tijd, lat, lng, tekst_kort, tekst_lang, titel_en, tekst_kort_en, tekst_lang_en,
+                                foto_auteur, foto_licentie, foto_bron)
+            VALUES (:nummer, :titel, :tijd, :lat, :lng, :tekst_kort, :tekst_lang, :titel_en, :tekst_kort_en, :tekst_lang_en,
+                    :foto_auteur, :foto_licentie, :foto_bron)
+        ');
+        $beeldStmt = $pdo->prepare('
+            INSERT INTO archief_beelden (punt_id, bestand, omschrijving, maker, bron, volgorde)
+            VALUES (:punt_id, :bestand, :omschrijving, :maker, :bron, :volgorde)
+        ');
+        foreach ($startpunten as $punt) {
+            $beelden = $punt['beelden'];
+            unset($punt['beelden']);
+            $stmt->execute($punt);
+            $puntId = (int) $pdo->lastInsertId();
+            foreach ($beelden as $i => $beeld) {
+                $beeldStmt->execute($beeld + ['punt_id' => $puntId, 'volgorde' => $i + 1]);
+            }
+        }
+    }
+} catch (PDOException $e) {
+    http_response_code(500);
+    exit('Database fout: ' . htmlspecialchars($e->getMessage()));
 }
 
-// alle punten, op volgorde van de film
-function haal_punten($pdo)
+// alle punten op volgorde van de film
+function haal_punten(PDO $pdo): array
 {
-    return $pdo->query('SELECT * FROM punten ORDER BY tijd')->fetchAll();
+    return $pdo->query('SELECT * FROM punten ORDER BY tijd ASC')->fetchAll();
 }
 
-// de foto's uit het archief van alle punten
-// geeft een lijst per punt: [punt_id => [foto, foto, ...]]
-function haal_archief($pdo)
+// foto's uit het archief, per punt: [punt_id => [beeld, beeld, ...]]
+function haal_archief_beelden(PDO $pdo): array
 {
-    $lijst = [];
-    foreach ($pdo->query('SELECT * FROM archief_beelden ORDER BY id') as $foto) {
-        $lijst[$foto['punt_id']][] = $foto;
+    $perPunt = [];
+    foreach ($pdo->query('SELECT * FROM archief_beelden ORDER BY punt_id, volgorde, id') as $beeld) {
+        $perPunt[(int) $beeld['punt_id']][] = $beeld;
     }
-    return $lijst;
-}
-
-// een geuploade foto controleren en in de map uploads zetten
-// $soort = 'nu' of 'archief', dat komt voor de naam van het bestand
-// geeft het pad terug (bijvoorbeeld uploads/nu-65a1f.jpg) of een foutmelding
-function sla_foto_op($bestand, $soort = 'nu')
-{
-    if ($bestand['error'] !== UPLOAD_ERR_OK) {
-        return ['', 'Het uploaden is mislukt. Is de foto groter dan 5 MB?'];
-    }
-    if ($bestand['size'] > 5 * 1024 * 1024) {
-        return ['', 'De foto mag maximaal 5 MB zijn.'];
-    }
-
-    // echt kijken wat voor bestand het is (niet de naam vertrouwen)
-    $soorten = [IMAGETYPE_JPEG => 'jpg', IMAGETYPE_PNG => 'png', IMAGETYPE_WEBP => 'webp'];
-    $info = @getimagesize($bestand['tmp_name']);
-
-    if (!$info || !isset($soorten[$info[2]])) {
-        return ['', 'Alleen JPG, PNG of WEBP.'];
-    }
-
-    // een eigen, nieuwe naam, zodat niemand een bestand kan overschrijven
-    $pad = 'uploads/' . $soort . '-' . bin2hex(random_bytes(6)) . '.' . $soorten[$info[2]];
-
-    if (!move_uploaded_file($bestand['tmp_name'], __DIR__ . '/../' . $pad)) {
-        return ['', 'De foto kon niet worden opgeslagen.'];
-    }
-
-    return [$pad, ''];
-}
-
-// een oude foto weggooien (alleen bestanden in uploads/)
-function gooi_foto_weg($pad)
-{
-    if ($pad && str_starts_with($pad, 'uploads/') && is_file(__DIR__ . '/../' . $pad)) {
-        unlink(__DIR__ . '/../' . $pad);
-    }
+    return $perPunt;
 }
 
 // tekst veilig in html zetten
-function e($tekst)
+function e(?string $tekst): string
 {
-    return htmlspecialchars((string) $tekst);
+    return htmlspecialchars($tekst ?? '', ENT_QUOTES, 'UTF-8');
 }

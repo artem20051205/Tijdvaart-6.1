@@ -1,11 +1,8 @@
 <?php
-// uitloggen: de sessie leegmaken
-// alleen met het formulier (POST), dan kan een andere site je niet uitloggen
-require_once __DIR__ . '/../includes/sessie.php';
+require_once __DIR__ . '/../includes/auth.php';
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $_SESSION = [];
-    session_destroy();
-}
+$_SESSION = [];
+session_destroy();
 
-header('Location: login.php');
+header('Location: index.php');
+exit;

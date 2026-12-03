@@ -1,0 +1,6 @@
+# grotere foto uploads (docker/apache met mod_php)
+<IfModule mod_php.c>
+    php_value upload_max_filesize 16M
+    php_value post_max_size 20M
+</IfModule>
+Options -Indexes

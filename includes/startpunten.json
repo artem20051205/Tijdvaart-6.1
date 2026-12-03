@@ -1,0 +1,256 @@
+[
+  {
+    "nummer": "Start",
+    "titel": "Start van de vaart",
+    "titel_en": "Start of the trip",
+    "tijd": 1.5,
+    "lat": 52.0884,
+    "lng": 5.121449,
+    "tekst_kort": "Welkom aan boord! We varen door een bijzonder stuk van de Oudegracht, met oude bruggen, handelshuizen en werfkelders.",
+    "tekst_kort_en": "Welcome aboard! We sail through a special part of the Oudegracht, with old bridges, merchant houses and wharf cellars.",
+    "tekst_lang": "Tussen de Gaardbrug en de Bezembrug ligt een bijzonder stuk van de Utrechtse Oudegracht. Je vindt er historische bruggen, oude handelshuizen, werfkelders en sporen van het middeleeuwse handelsleven.\n\nEen aantal plekken worden tijdens het boottochtje uitgelicht.",
+    "tekst_lang_en": "Between the Gaardbrug and the Bezembrug lies a special part of the Oudegracht in Utrecht. You will find historic bridges, old merchant houses, wharf cellars and traces of medieval trade.\n\nA number of places are highlighted during the boat trip.",
+    "foto_auteur": "Jan Dijkstra",
+    "foto_licentie": "CC BY-SA 4.0",
+    "foto_bron": "https://commons.wikimedia.org/wiki/File:De_Hamburgerbrug_gezien_over_de_Oudegracht_in_de_Domstad_Utrecht.jpg",
+    "beelden": []
+  },
+  {
+    "nummer": "1",
+    "titel": "Gaardbrug",
+    "titel_en": "Gaardbrug",
+    "tijd": 47,
+    "lat": 52.089199,
+    "lng": 5.121168,
+    "tekst_kort": "De Gaardbrug is genoemd naar de tuin van de bisschop: de 'gaard'. Kijk, er staan mensen met ladders op de brug!",
+    "tekst_kort_en": "The Gaardbrug is named after the bishop's garden: the 'gaard'. Look, there are people with ladders on the bridge!",
+    "tekst_lang": "De Gaardbrug is een van de bruggen over de Utrechtse Oudegracht en ontleent haar naam aan de vroegere bisschoppelijke tuin, die ook wel de 'gaard' werd genoemd.\n\nVanaf de brug is er zicht op de Oudegracht en de Domtoren, dit maakt het een populaire plek om foto's te maken.",
+    "tekst_lang_en": "The Gaardbrug is one of the bridges across the Oudegracht in Utrecht. It is named after the former garden of the bishop, which was also called the 'gaard'.\n\nFrom the bridge you can see the Oudegracht and the Dom Tower, which makes it a popular place to take photos.",
+    "foto_auteur": "Arjandb",
+    "foto_licentie": "CC BY 3.0",
+    "foto_bron": "https://commons.wikimedia.org/wiki/File:Gaardbrug_Utrecht.JPG",
+    "beelden": [
+      {
+        "bestand": "hua-903109.jpg",
+        "omschrijving": "Gezicht op de Oudegracht te Utrecht, vanaf de Gaardbrug, met links de achtergevels van de panden aan de Lijnmarkt en rechtse de Donkere Gaard.",
+        "maker": "Het Utrechts Archief",
+        "bron": "https://hetutrechtsarchief.nl/beeld/E154E77CBAE1BBADE0538F04000A554F"
+      },
+      {
+        "bestand": "hua-22122.jpg",
+        "omschrijving": "Afbeelding van een doorkijk onder de boog van de Gaardbrug over de Oudegracht te Utrecht met op de achtergrond de Maartensbrug en rechts de Donkere Gaard.",
+        "maker": "Stevens, C.",
+        "bron": "https://hetutrechtsarchief.nl/beeld/0B35692A2EFE5C49924AB82E3B6FEA43"
+      }
+    ]
+  },
+  {
+    "nummer": "1a",
+    "titel": "De middeleeuwse werven en werfkelders",
+    "titel_en": "The medieval wharves and wharf cellars",
+    "tijd": 59,
+    "lat": 52.089492,
+    "lng": 5.120977,
+    "tekst_kort": "Zie je de deuren vlak boven het water? Dat zijn werfkelders. Handelaren brachten hier spullen met de boot en bewaarden ze onder de straat.",
+    "tekst_kort_en": "Can you see the doors just above the water? Those are wharf cellars. Merchants brought goods here by boat and stored them under the street.",
+    "tekst_lang": "Langs de gracht zie je de bijzondere combinatie van een hoger gelegen straat en een lager gelegen werf aan het water.\n\nHandelaren gebruikten de werfkelders om goederen op te slaan en rechtstreeks vanaf schepen aan te voeren. Zo groeide de Oudegracht uit tot een belangrijke handelsroute door de stad.",
+    "tekst_lang_en": "Along the canal you see a special combination: a street at a higher level and a wharf at a lower level by the water.\n\nMerchants used the wharf cellars to store goods that came straight from the ships. This is how the Oudegracht became an important trade route through the city.",
+    "beelden": [
+      {
+        "bestand": "hua-67316.jpg",
+        "omschrijving": "Gezicht op de werfkelder ter hoogte van het pand Oudegracht 190 te Utrecht, met links een gedeelte van de Gaardbrug.",
+        "maker": "Gemeentearchief Utrecht",
+        "bron": "https://hetutrechtsarchief.nl/beeld/17304FEB14DD50B580B52031DBDAE08C"
+      }
+    ],
+    "foto_auteur": "",
+    "foto_licentie": "",
+    "foto_bron": ""
+  },
+  {
+    "nummer": "1b",
+    "titel": "Café De Postillon",
+    "titel_en": "Café De Postillon",
+    "tijd": 64,
+    "lat": 52.089613,
+    "lng": 5.120897,
+    "tekst_kort": "Op de hoek bij de Gaardbrug staat het pand Lijnmarkt 50. Daar zat café De Postillon. Kijk op de foto uit het archief.",
+    "tekst_kort_en": "On the corner by the Gaardbrug stands the building Lijnmarkt 50. Café De Postillon used to be here. Have a look at the photo from the archive.",
+    "tekst_lang": "Bij de Gaardbrug, op de hoek van de Lijnmarkt, staat het pand Lijnmarkt 50. Hier zat café De Postillon.\n\nOp de foto uit het archief zie je de voorgevel van het pand.",
+    "tekst_lang_en": "By the Gaardbrug, on the corner of the Lijnmarkt, stands the building Lijnmarkt 50. Café De Postillon used to be here.\n\nThe photo from the archive shows the front of the building.",
+    "beelden": [
+      {
+        "bestand": "hua-906087.jpg",
+        "omschrijving": "Gezicht op de voorgevel van het pand Lijnmarkt 50 (Café de Postillon) bij de Gaardbrug te Utrecht.",
+        "maker": "Goosen, D.C.",
+        "bron": "https://hetutrechtsarchief.nl/beeld/FF48325FF02695B5E0538F04000A4889"
+      }
+    ],
+    "foto_auteur": "",
+    "foto_licentie": "",
+    "foto_bron": ""
+  },
+  {
+    "nummer": "1c",
+    "titel": "Lijnmarkt en Lichte Gaard",
+    "titel_en": "Lijnmarkt and Lichte Gaard",
+    "tijd": 78,
+    "lat": 52.089955,
+    "lng": 5.120674,
+    "tekst_kort": "Links zie je de achterkant van de huizen aan de Lijnmarkt, rechts de Lichte Gaard. In de verte ligt de Maartensbrug.",
+    "tekst_kort_en": "On the left you see the backs of the houses on the Lijnmarkt, on the right the Lichte Gaard. In the distance is the Maartensbrug.",
+    "tekst_lang": "Tussen de Gaardbrug en de Maartensbrug kijk je links tegen de achtergevels van de huizen aan de Lijnmarkt. Rechts ligt de Lichte Gaard.\n\nIn de verte zie je de Maartensbrug al liggen.",
+    "tekst_lang_en": "Between the Gaardbrug and the Maartensbrug you see the backs of the houses on the Lijnmarkt on the left. On the right is the Lichte Gaard.\n\nIn the distance you can already see the Maartensbrug.",
+    "beelden": [
+      {
+        "bestand": "hua-1587.jpg",
+        "omschrijving": "Gezicht op de Oudegracht te Utrecht met op de achtergrond de Maartensbrug; links de achtergevels van enkele huizen aan de Lijnmarkt; rechts de achtergevels van de huizen Donkere Gaard 1-13.",
+        "maker": "",
+        "bron": "https://hetutrechtsarchief.nl/beeld/74208D558E535B50BA7C6690258D82BD"
+      },
+      {
+        "bestand": "hua-835793.jpg",
+        "omschrijving": "Gezicht over de Oudegracht te Utrecht met rechts de Lichte Gaard, in het midden de Maartensbrug en links de achtergevels van enkele huizen aan de Lijnmarkt.",
+        "maker": "Fotodienst GAU",
+        "bron": "https://hetutrechtsarchief.nl/beeld/914585185317B66CE0534701000A4FFB"
+      },
+      {
+        "bestand": "hua-22275.jpg",
+        "omschrijving": "Gezicht op de voorgevels van de panden Lichte Gaard 8-lager te Utrecht met op de achtergrond de Maartensbrug over de Oudegracht en de Vismarkt.",
+        "maker": "Kruythof, H.",
+        "bron": "https://hetutrechtsarchief.nl/beeld/E7B5AE826B105025BA2D34396DA909A1"
+      }
+    ],
+    "foto_auteur": "",
+    "foto_licentie": "",
+    "foto_bron": ""
+  },
+  {
+    "nummer": "2",
+    "titel": "Maartensbrug",
+    "titel_en": "Maartensbrug",
+    "tijd": 96,
+    "lat": 52.090393,
+    "lng": 5.120388,
+    "tekst_kort": "De Maartensbrug is de oudste brug over de Oudegracht. De eerste stenen brug is uit 1404! Zie je de kinderen op de leuning?",
+    "tekst_kort_en": "The Maartensbrug is the oldest bridge across the Oudegracht. The first stone bridge dates from 1404! Can you see the children on the railing?",
+    "tekst_lang": "De Maartensbrug is de oudste brug over de Utrechtse Oudegracht. De brug werd oorspronkelijk de Borchbrug genoemd, omdat hij toegang gaf tot de bisschoppelijke burcht op de plek van het huidige Domplein.\n\nDe eerste stenen brug werd in 1404 gebouwd en in 1906 verbreed om ruimte te maken voor het toenemende verkeer en de paardentram. De huidige naam verwijst naar Sint-Maarten, de beschermheilige van Utrecht.",
+    "tekst_lang_en": "The Maartensbrug is the oldest bridge across the Oudegracht in Utrecht. It was first called the Borchbrug, because it led to the bishop's castle where the Domplein is today.\n\nThe first stone bridge was built in 1404 and widened in 1906 to make room for more traffic and the horse tram. Its current name refers to Saint Martin, the patron saint of Utrecht.",
+    "foto_auteur": "HenkvD",
+    "foto_licentie": "CC BY-SA 3.0",
+    "foto_bron": "https://commons.wikimedia.org/wiki/File:Utrecht_-_Maartensbrug_RM38763.JPG",
+    "beelden": [
+      {
+        "bestand": "hua-822378.jpg",
+        "omschrijving": "Gezicht op de Maartensbrug over de Oudegracht te Utrecht vanaf de Gaardbrug; op de achtergrond het Stadhuis.",
+        "maker": "Fotodienst GAU",
+        "bron": "https://hetutrechtsarchief.nl/beeld/C744769E072555D49E2E03E92DBCB604"
+      },
+      {
+        "bestand": "hua-822375.jpg",
+        "omschrijving": "Gezicht op de Maartensbrug over de Oudegracht te Utrecht, vanaf de werf onder de Lichte Gaard; op de achtergrond de achtergevels van enkele panden aan de Choorstraat.",
+        "maker": "Fotodienst GAU",
+        "bron": "https://hetutrechtsarchief.nl/beeld/62665B8EA2525EC3A01EDA19075CF809"
+      },
+      {
+        "bestand": "hua-406922.jpg",
+        "omschrijving": "Afbeelding van een schuit met kratten in de Oudegracht te Utrecht, ter hoogte van de Maartensbrug.",
+        "maker": "Budde, S.",
+        "bron": "https://hetutrechtsarchief.nl/beeld/B2BD88E3DE5B2173E0534701000A486F"
+      }
+    ]
+  },
+  {
+    "nummer": "2a",
+    "titel": "Vismarkt",
+    "titel_en": "Fish market",
+    "tijd": 108.5,
+    "lat": 52.090726,
+    "lng": 5.120283,
+    "tekst_kort": "Hier begint de Vismarkt, de oudste markt van Utrecht. Al eeuwenlang wordt hier vis verkocht.",
+    "tekst_kort_en": "This is where the Vismarkt begins, the oldest market in Utrecht. Fish has been sold here for centuries.",
+    "tekst_lang": "De Vismarkt is de oudste markt van Utrecht. Al eeuwenlang wordt op het gedeelte van de Oudegracht tussen de Stadhuisbrug en de Maartensbrug vis verhandeld.\n\nDit deel van de gracht ontleent zijn naam dan ook aan de markt.",
+    "tekst_lang_en": "The Vismarkt (fish market) is the oldest market in Utrecht. For centuries, fish has been sold on the part of the Oudegracht between the Stadhuisbrug and the Maartensbrug.\n\nThat is why this part of the canal is named after the market.",
+    "beelden": [
+      {
+        "bestand": "hua-816418.jpg",
+        "omschrijving": "Afbeelding van de restauratie van de kelder aan de Zoutmarkt achter het pand Choorstraat 42 te Utrecht. Links een gedeelte van de Maartensbrug over de Oudegracht.",
+        "maker": "Werf, F.F. van der",
+        "bron": "https://hetutrechtsarchief.nl/beeld/72DD2DCB9BAC546FBBBCF5C1111CC735"
+      }
+    ],
+    "foto_auteur": "",
+    "foto_licentie": "",
+    "foto_bron": ""
+  },
+  {
+    "nummer": "3",
+    "titel": "Kalisbrug",
+    "titel_en": "Kalisbrug",
+    "tijd": 112,
+    "lat": 52.090878,
+    "lng": 5.120236,
+    "tekst_kort": "Op de Kalisbrug werd vis verkocht. De vis bleef vers in manden die in het water hingen. Zie je het grote dak boven de brug?",
+    "tekst_kort_en": "Fish was sold on the Kalisbrug. The fish stayed fresh in baskets hanging in the water. Can you see the big roof above the bridge?",
+    "tekst_lang": "De Kalisbrug, ook wel Visbrug genoemd, vormde een belangrijk onderdeel van de Vismarkt en diende als visafslag. Wanneer er voldoende vis was aangevoerd, kondigde de stadsomroeper de verkoop aan.\n\nDe vis werd vers gehouden in viskaren die in de gracht hingen en verkocht vanaf visbanken op de brug.\n\nDe traditionele vismarkt verdween aan het begin van de 20e eeuw, maar in de winkels aan de Vismarkt bleven nog lange tijd visverkopers actief. De laatste traditionele viswinkel sloot in 1970.",
+    "tekst_lang_en": "The Kalisbrug, also called the Visbrug, was an important part of the fish market and served as a fish auction. When enough fish had been brought in, the town crier announced the sale.\n\nThe fish was kept fresh in fish baskets hanging in the canal and sold from fish stalls on the bridge.\n\nThe traditional fish market disappeared at the start of the 20th century, but fishmongers stayed in the shops on the Vismarkt for a long time. The last traditional fish shop closed in 1970.",
+    "foto_auteur": "Michielverbeek",
+    "foto_licentie": "CC BY-SA 3.0",
+    "foto_bron": "https://commons.wikimedia.org/wiki/File:2006-02-10_Utrecht_Oude_Gracht1.JPG",
+    "beelden": [
+      {
+        "bestand": "hua-603347.jpg",
+        "omschrijving": "Gezicht op de Oudegracht en de Vismarkt te Utrecht uit het zuiden, met de Kalisbrug met het visafslaghuisje en op de achtergrond de zijgevel van het stadhuis.",
+        "maker": "Dijk, W.C. van (1826-1881)",
+        "bron": "https://hetutrechtsarchief.nl/beeld/452C4EF2E0F15EDA9ACADF86F8E57F51"
+      },
+      {
+        "bestand": "hua-852310.jpg",
+        "omschrijving": "Afbeelding van het terras op de Kalisbrug te Utrecht, met op de achtergrond de panden aan de Vismarkt.",
+        "maker": "Euro Color Cards",
+        "bron": "https://hetutrechtsarchief.nl/beeld/B92F162A1FAB12C0E0534701000A2676"
+      },
+      {
+        "bestand": "hua-852298.jpg",
+        "omschrijving": "Gezicht op de Kalisbrug te Utrecht, metop de voorgrond een terras op de werf langs de Oudegracht, geheel links de huizen aan de Zoutmarkt en rechts de Vismarkt. Op de achtergrond het Stadhuis.",
+        "maker": "Euro Color Cards",
+        "bron": "https://hetutrechtsarchief.nl/beeld/B92C390A7BF7CB12E0534701000AB712"
+      }
+    ]
+  },
+  {
+    "nummer": "4",
+    "titel": "Stadhuisbrug en het stadhuis",
+    "titel_en": "Stadhuisbrug and the city hall",
+    "tijd": 148.5,
+    "lat": 52.09156,
+    "lng": 5.119613,
+    "tekst_kort": "Het stadhuis staat direct aan deze brug. Al sinds de 14e eeuw zit hier het stadsbestuur. Zwaai maar naar de mensen op de brug!",
+    "tekst_kort_en": "The city hall stands right next to this bridge. The city council has met here since the 14th century. Wave to the people on the bridge!",
+    "tekst_lang": "De Stadhuisbrug dankt haar naam aan het Utrechtse stadhuis dat direct aan de brug ligt. Op deze plek zetelde het stadsbestuur al vanaf de 14e eeuw.\n\nDe brug ontstond in de 16e eeuw, toen twee bestaande bruggen, de Broodbrug en de Huidenbrug, met elkaar werden verbonden en overkluisd. Het plein dat hierdoor ontstond, werd gebruikt voor openbare afkondigingen van besluiten van het stadsbestuur en kreeg later de naam Stadhuisbrug.",
+    "tekst_lang_en": "The Stadhuisbrug is named after Utrecht's city hall, which stands right next to the bridge. The city council has been based here since the 14th century.\n\nThe bridge was created in the 16th century, when two existing bridges, the Broodbrug and the Huidenbrug, were joined and covered over. The square that was created was used for public announcements of the council's decisions and was later named Stadhuisbrug.",
+    "foto_auteur": "Ludmiła Pilecka",
+    "foto_licentie": "CC BY-SA 3.0",
+    "foto_bron": "https://commons.wikimedia.org/wiki/File:Utrecht-canal.jpg",
+    "beelden": [
+      {
+        "bestand": "hua-83650.jpg",
+        "omschrijving": "Gezicht op de westzijde van de Stadhuisbrug over de Oudegracht te Utrecht, uit het zuidwesten.",
+        "maker": "Fotodienst GAU",
+        "bron": "https://hetutrechtsarchief.nl/beeld/AA8056D41AB75229B8D85A70192C714D"
+      },
+      {
+        "bestand": "hua-119657.jpg",
+        "omschrijving": "Gezicht op de werf langs de Oudegracht te Utrecht, tussen de Bezembrug (achtergrond) en Stadhuisbrug.",
+        "maker": "Bakx, W.M.P.A. en M.L.",
+        "bron": "https://hetutrechtsarchief.nl/beeld/E368FFAC3A8A51798AB601A94CEAB7AE"
+      },
+      {
+        "bestand": "hua-852288.jpg",
+        "omschrijving": "Gezicht op de Oudegracht te Utrecht, vanaf de Stadhuisbrug, met het gebouw van de bank Vlaer en Kol (Oudegracht 158) en links de bioscopen Camera en Studio.",
+        "maker": "Euro Color Cards",
+        "bron": "https://hetutrechtsarchief.nl/beeld/B92BB223D89518E0E0534701000A7B09"
+      }
+    ]
+  }
+]

@@ -2,81 +2,103 @@
 
 Naam: Artem
 Project: Tijdvaart
-Datum: 2 december 2026
+Datum: 3 december 2026
 
 ## Hoe ik getest heb
 
 - Website: in de browser (Chromium) op `http://localhost:8080/Module-6.1/`, scherm 1280 x 800.
 - CMS: in de browser en met `curl` (zo kan ik ook "foute" verzoeken sturen, zoals een formulier zonder code).
 - Server: Docker met PHP 8.3 en SQLite.
+- Ik heb de website naast de eindversie gelegd en de schermen vergeleken. Ze zien er hetzelfde uit en werken hetzelfde.
 
 Bij elke test schrijf ik wat ik verwacht en wat er echt gebeurde.
 
-## Website
+## Scherm voor bezoekers
 
 | Nr | Wat test ik | Verwacht | Resultaat |
 |---|---|---|---|
-| 1 | Pagina openen | Startscherm "Raak aan om te varen" | Goed |
-| 2 | Op het startscherm tikken | Startscherm weg, film speelt | Goed |
-| 3 | Op knop 3 (Kalisbrug) tikken | Film springt naar 1:52 en stopt, tekst van de Kalisbrug | Goed |
-| 4 | Film loopt over een punt | Film stopt vanzelf bij het punt | Goed (stopt op 1:52) |
-| 5 | Toen/nu-lijn verslepen met de muis | Links 1929, rechts de foto van nu, lijn volgt de muis | Goed |
-| 6 | "Verder varen" | Foto weg, film speelt verder en stopt niet meteen weer | Goed |
-| 7 | Boot op de kaart | Boot vaart mee met de film | Goed |
-| 8 | Play/pauze-knop onder de film | Film start en stopt, teken wisselt (▶ / ❚❚) | Goed |
-| 9 | Tijdlijn naar 1:00 schuiven | Film springt naar 1:00, tekst van het goede punt | Goed |
-| 10 | Knop "English" | Alle teksten in het Engels, knop wordt "Nederlands" | Goed |
-| 11 | Punt zonder Engelse tekst | Nederlandse tekst blijft staan | Goed |
-| 12 | "Meer uit het archief" | Venster met lange tekst (3 alinea's) en 3 oude foto's | Goed |
-| 13 | Op een oude foto tikken | Foto wordt groot, nog een keer tikken = klein | Goed |
-| 14 | Venster sluiten | Venster weg | Goed |
-| 15 | i-knop | Colofon met archief, app, maker en bronnen (NL en EN) | Goed |
-| 16 | 90 seconden niets doen (film stil) | Startscherm terug, film op 0:00, taal Nederlands, vensters dicht | Goed (echt 90 seconden gewacht) |
-| 17 | 90 seconden niets doen terwijl de film speelt | Niet opnieuw beginnen | Goed |
-| 18 | Foutmeldingen in de console | Geen | Goed, geen fouten |
+| 1 | Pagina openen | Wachtstand met logo, "Vaar mee door de Oudegracht" en de film op de achtergrond | Goed |
+| 2 | Op de wachtstand tikken | Uitleg met 3 stappen en keuze Nederlands / English | Goed |
+| 3 | "Start de vaart" | Uitleg weg, boot staat bij "Start van de vaart" | Goed |
+| 4 | Toen/nu bij een punt | Links 1929, rechts de foto van nu, "Sleep de lijn" | Goed |
+| 5 | "Verder varen" | Film speelt en stopt vanzelf bij het volgende punt (1a: werven) | Goed |
+| 6 | Op punt 2 op de kaart tikken | Boot vaart snel door de film naar 1:36 en stopt bij de Maartensbrug | Goed |
+| 7 | Foto's uit het archief bij een punt | Kleine foto's links onder in beeld | Goed (3 bij de Maartensbrug) |
+| 8 | "Meer uit het archief" | Grote foto, kleine foto's eronder en de lange tekst | Goed |
+| 9 | "Terug naar de vaart" | Venster weg | Goed |
+| 10 | Knop EN | Titel en knoppen in het Engels ("Sail on") | Goed |
+| 11 | i-knop | Informatie met logo, archief, app, maker en bronnen | Goed |
+| 12 | Punt 20 seconden open laten | Boot vaart vanzelf verder | Goed |
+| 13 | Tijdlijn | Rondjes voor alle 9 punten, het gevaren stuk wordt wit en het huidige punt rood | Goed |
+| 14 | Foutmeldingen in de console | Geen | Goed, geen fouten |
+| 14a | Van Start naar de Gaardbrug varen | Bovenin "Volgende stop: Gaardbrug" met een balk die vol loopt | Goed |
+| 14b | Langs 1a, 1b, 1c en 2a varen | Boot stopt niet, kaartje "Je vaart langs" met foto, 8 seconden | Goed |
+| 14c | Op het kaartje "Je vaart langs" tikken | Boot vaart terug en het punt gaat open | Goed (Vismarkt) |
 
 ## CMS
 
 | Nr | Wat test ik | Verwacht | Resultaat |
 |---|---|---|---|
-| 19 | Beheer-pagina's openen zonder in te loggen | Doorsturen naar de inlogpagina | Goed (alle pagina's) |
-| 20 | Inloggen met fout wachtwoord | Melding "Gebruikersnaam of wachtwoord klopt niet." | Goed |
-| 21 | Inloggen met goed wachtwoord | Lijst met punten | Goed |
-| 22 | Wachtwoord in de database | Niet leesbaar (hash) | Goed |
-| 23 | Formulier sturen zonder CSRF-code | Geweigerd (403) | Goed (inloggen, verwijderen) |
-| 24 | Formulier sturen met een foute CSRF-code | Geweigerd (403) | Goed |
-| 25 | Punt verwijderen zonder in te loggen | Niets verwijderd | Goed |
-| 26 | Punt bewerken en opslaan | Wijziging staat op de website | Goed |
-| 27 | Lange tekst NL en EN opslaan | Staat goed op de website | Goed |
-| 28 | Foto van nu uploaden | Foto staat bij het punt en op de website | Goed |
-| 29 | PHP-bestand uploaden als foto (`x.jpg`) | Geweigerd: "Alleen JPG, PNG of WEBP." | Goed |
-| 30 | Foto uit het archief toevoegen | Foto in de lijst en op de website | Goed |
-| 31 | Archief-foto met link `javascript:...` | Geweigerd: link moet met https:// beginnen | Goed |
-| 32 | Archief-foto verwijderen | Weg uit de lijst én het bestand is weg | Goed |
-| 33 | Punt verwijderen | Punt, foto van nu en archief-foto's weg | Goed |
-| 34 | Tekst met `<script>` als titel | Komt als gewone tekst op de pagina, wordt niet uitgevoerd | Goed |
-| 35 | Uitloggen | Terug naar inloggen, beheer niet meer open | Goed |
-| 36 | Uitloggen via een link (GET) | Werkt niet, alleen met de knop (POST) | Goed |
+| 15 | Beheer-pagina's openen zonder in te loggen | Doorsturen naar de inlogpagina | Goed (punten, punt, verwijderen) |
+| 16 | Punt verwijderen zonder in te loggen | Niets verwijderd | Goed, nog steeds 9 punten |
+| 17 | Inloggen met fout wachtwoord | Melding "Gebruikersnaam of wachtwoord klopt niet." | Goed |
+| 18 | Inloggen zonder CSRF-code | Geweigerd | Eerst fout, nu goed (zie hieronder) |
+| 19 | Inloggen met goed wachtwoord | Lijst met 9 punten, met nummer en foto | Goed |
+| 20 | Punt bewerken openen | 6 stappen: moment in de film, plek op de kaart, foto van nu, teksten, Engels, foto's uit het archief | Goed, geen PHP-fouten |
+| 21 | Uitloggen | Terug naar inloggen | Goed |
 
 ## Beveiliging van mappen
 
 | Nr | Wat test ik | Verwacht | Resultaat |
 |---|---|---|---|
-| 37 | `data/tijdvaart.sqlite` openen in de browser | Geweigerd (403) | Goed |
-| 38 | `includes/config.php` openen | Geweigerd (403) | Goed |
-| 39 | Een PHP-bestand in `uploads/` uitvoeren | Geweigerd (403) | Goed |
+| 22 | `data/oudegracht.sqlite` openen in de browser | Geweigerd (403) | Goed |
+| 23 | `includes/config.php` en `includes/beheerder.php` openen | Geweigerd (403) | Goed |
+| 24 | Map `uploads/` bekijken | Geen lijst met bestanden (403) | Goed |
 
 ## Wat ik heb gevonden en verbeterd
 
-- In de lijst met punten stond de lijn onder "Acties" niet recht. Dat kwam door `display: flex` op een tabelcel. Ik heb de knoppen in een `div` gezet. Nu is het goed.
-- De gewone knoppen van de video zaten onder de toen/nu-foto en waren te klein voor een vinger. Ik heb eigen, grote knoppen onder de film gemaakt.
-- Uitloggen ging eerst met een link. Een andere website kon je dan uitloggen. Nu gaat het met een formulier met CSRF-code.
+- **Lang niets, daarna steeds stoppen.** Na de start duurde het 45 seconden tot het eerste punt, daarna stopte de boot soms al na 5 seconden (1a en 1b, 2a en 3). Nu stopt de boot alleen bij de bruggen, de punten ertussen komen voorbij in een kaartje, en bovenin staat altijd de volgende stop.
+- **Rondjes over elkaar op de kaart.** Bij een open punt is de kaart klein. Nu zoomt de kaart in op het punt en zijn de tussenpunten kleine stippen. De kleine overzichtskaart in de hoek is weg.
+- **Foto van nu paste niet bij Vismarkt (2a) en Stadhuisbrug (4).** De foto's zijn dichter bij de brug genomen. Ik heb film en foto over elkaar gelegd (ffmpeg) en het punt iets later in de film gezet (1:48,5 en 2:28,5), en de foto vergroot en verschoven (Stadhuisbrug 1,3 keer, 14% omlaag).
+- **"1929" viel buiten beeld.** Het label stond in het 4:3-beeld, dat links en rechts wordt afgesneden. Nu staat het in het zichtbare deel.
+
+- **Inloggen zonder CSRF-code werkte.** Bij een nieuwe sessie is er nog geen code. Dan vergeleek de controle een lege code met een lege code, en dat is "gelijk". Nu telt een lege code als fout (`includes/auth.php`). Het formulier geeft dan "Ongeldig formulier".
+- **Wachtwoord niet op GitHub.** In de eindversie stond het wachtwoord van de eerste beheerder in `config.php`. Nu staat het in `includes/beheerder.php`, en dat bestand staat in `.gitignore`.
+
+## Toegankelijkheid (WCAG 2.1, niveau AA)
+
+Ik heb de website en het CMS nagelopen met de 50 succescriteria van WCAG 2.1 AA.
+De meeste criteria waren al goed (zoals `lang`, `<title>`, labels, `autocomplete`, zichtbare focus, meldingen met `role="status"` en bevestigen voor verwijderen).
+Dit heb ik verbeterd:
+
+| Nr | Criterium | Wat was fout | Wat ik heb gedaan | Getest |
+|---|---|---|---|---|
+| 1.1.1 | Niet-tekstuele content | Foto van nu had een lege `alt` | `alt` is nu bv. "Gaardbrug, nu" (ook in het Engels) | Goed |
+| 1.2.1 | Alleen video | Geen beschrijving van de stille film | Beschrijving voor schermlezers, gekoppeld met `aria-describedby` | Goed |
+| 1.4.4 | Tekst vergroten | Inzoomen met twee vingers maakt het kioskscherm onbruikbaar | Bewust uit (`user-scalable=no`): bezoekers zoomen per ongeluk in en kunnen niet terug. Het scherm is groot en de tekst is al groot. Inzoomen in de browser (Ctrl +) tot 200% werkt wel: dan staat alles onder elkaar | Bewuste keuze |
+| 1.4.10 | Reflow | Op 320px viel de puntkaart weg | Op een smal scherm staat alles onder elkaar en kun je scrollen. CMS past ook | Goed, geen zijwaarts scrollen |
+| 2.1.1 | Toetsenbord | Wachtstand, toen/nu lijn en kaart alleen met aanraken | Wachtstand met Enter of spatie, lijn met de pijltjes (Shift = grotere stap), punten op de kaart met Tab en Enter | Goed |
+| 2.2.1 | Tijdslimiet | Na 90 seconden zonder waarschuwing terug naar het begin | 20 seconden ervoor: "Ben je er nog?" met aftellen en een knop. Elke aanraking of toets geeft weer de volle tijd | Goed |
+| 2.2.2 | Pauzeren | Film in de wachtstand loopt altijd | Met "minder beweging" staat hij stil; tikken of Enter stopt hem | Goed |
+| 2.4.1 | Blokken overslaan | Geen skip-link in het CMS | "Naar de inhoud" als eerste link, zichtbaar bij focus | Goed |
+| 2.5.2 | Aanwijzer annuleren | Tijdlijn reageerde al bij indrukken | Reageert nu pas bij loslaten | Goed |
+| 2.5.3 | Label in naam | Knop "NL" heette "Nederlands" | Naam is nu "NL – Nederlands" / "EN – English" | Goed |
+| 4.1.2 | Naam, rol, waarde | Tijdlijn had `role="slider"` zonder waarde | Nu een groep met knoppen. De lijn is een echte slider met `aria-valuenow` | Goed |
+
+Ook: bij het openen van een venster gaat de focus erin, bij sluiten terug naar waar je was.
+
+Nog niet gemeten:
+
+- **1.4.3 / 1.4.11 Contrast:** de rode knop met witte tekst is 4,9:1 (goed). Witte en grijze tekst op het glas boven de film hangt af van het beeld. Dat wil ik nog meten op screenshots.
+- **1.3.4 Weergavestand:** een staand scherm (digibord rechtop) heb ik niet getest.
 
 ## Nog niet getest
 
 - Op het echte touchscreen (digibord) van het archief. Dat doe ik voor de presentatie.
-- Met een vinger: ik heb met de muis getest. De knoppen zijn minstens 48 px groot.
-- Wat er gebeurt als het internet uitvalt: dan laadt de kaart (OpenStreetMap) niet.
+- Met een vinger: ik heb met de muis getest.
+- 90 seconden niets doen: in deze versie niet opnieuw gemeten (de instelling staat in `includes/config.php`, `idle_reset`).
+- Foto's uploaden in het nieuwe CMS.
+- Zonder internet: dan laden de kaart en het lettertype van Adobe niet (Inter blijft wel).
 
 ## Screenshots
 

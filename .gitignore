@@ -5,7 +5,7 @@ uploads/*
 !uploads/.gitkeep
 
 # de film is te groot voor GitHub (96 MB)
-assets/*.mp4
+media/*.mp4
 
-# eigen wachtwoord
-includes/config.php
+# eigen wachtwoord van de eerste beheerder
+includes/beheerder.php

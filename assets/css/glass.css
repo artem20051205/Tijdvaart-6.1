@@ -1,0 +1,1027 @@
+/* ==========================================================================
+   Huisstijl van Het Utrechts Archief (hetutrechtsarchief.nl):
+   - rood #d72f19 voor het logo en de belangrijkste knoppen, met een donkere onderrand #cc4230
+   - groen #247065 als tweede kleur
+   - rechte hoeken
+   - letter Akzidenz-Grotesk Next, via een eigen Adobe Fonts project (adobe_fonts_kit in includes/config.php).
+     zonder dat project of zonder internet wordt het Inter, een gratis letter die erop lijkt
+   - logo: wit op een rood vierkant
+
+   De bediening is van glas, naar de Human Interface Guidelines van Apple:
+   - glas alleen voor bediening en navigatie, nooit voor de inhoud (film en kaart)
+   - spaarzaam: bedieningsbalk, puntkaart, labels, vellen
+   - helder glas boven beeld, normaal glas als er veel tekst op staat
+   - kleur alleen op de belangrijkste knop (prominent)
+   - ronde vormen en capsules, minimaal 44pt om aan te raken
+   - de schuifgreep wordt een glazen lens zolang je hem vasthoudt
+   ========================================================================== */
+
+@font-face {
+    font-family: "Inter Variable";
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("../vendor/inter/inter-latin-wght-normal.woff2") format("woff2-variations");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+    font-family: "Inter Variable";
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("../vendor/inter/inter-latin-ext-wght-normal.woff2") format("woff2-variations");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+:root {
+    /* kleuren voor de kaart (gelezen door kiosk.js) */
+    --kaart-route: rgba(255, 255, 255, .55);
+    --kaart-gevaren: #d72f19;
+    --kaart-boot: #d72f19;
+
+    /* huisstijl Het Utrechts Archief */
+    --accent: #d72f19;
+    --accent-licht: #e84b37;
+    --accent-rand: #cc4230;
+    --hua-groen: #247065;
+
+    --label: rgba(255, 255, 255, .96);
+    --label-2: rgba(235, 235, 245, .72);
+    --label-3: rgba(235, 235, 245, .48);
+    --vulling: rgba(255, 255, 255, .14);
+    --vulling-2: rgba(255, 255, 255, .22);
+
+    --marge: 20px;
+    --rond-tegel: 6px;   /* het archief gebruikt (bijna) rechte hoeken */
+    --rond-knop: 4px;
+
+    /* eerst de letter van het archief (als het Adobe Fonts project er is), anders Inter */
+    --letter: "akzidenz-grotesk-next-pro", "akzidenz-grotesk-next", "Inter Variable", "Segoe UI Variable Display", system-ui, -apple-system, sans-serif;
+
+    /* veer-beweging: schiet iets door en komt terug */
+    --veer: cubic-bezier(.34, 1.56, .64, 1);
+    --zacht: cubic-bezier(.22, .9, .25, 1);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+    margin: 0;
+    height: 100%;
+    overflow: hidden;
+    background: #000;
+    color: var(--label);
+    font-family: var(--letter);
+    font-size: 20px;
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: "cv11", "ss03";
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+[hidden] { display: none !important; }
+
+svg { display: block; width: 24px; height: 24px; fill: currentColor; }
+svg .lijn { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+svg .zacht { opacity: .55; }
+.filters { position: absolute; width: 0; height: 0; }
+
+/* ---------- achtergrond: het licht van de film ---------- */
+
+.ambient {
+    position: fixed;
+    inset: -12%;
+    width: 124%;
+    height: 124%;
+    filter: blur(56px) saturate(1.6) brightness(.8);
+    z-index: 0;
+}
+
+.ambient-dim {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    background:
+        radial-gradient(120% 90% at 35% 45%, rgba(0, 0, 0, .05), rgba(0, 0, 0, .55) 75%),
+        linear-gradient(to bottom, rgba(0, 0, 0, .1), rgba(0, 0, 0, .35));
+}
+
+/* ---------- het materiaal ---------- */
+
+.glas,
+.glas-helder {
+    position: relative;
+    isolation: isolate;
+    -webkit-backdrop-filter: blur(30px) saturate(180%);
+    backdrop-filter: blur(30px) saturate(180%);
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, .14), rgba(255, 255, 255, .04)),
+        rgba(30, 30, 34, .48);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, .42),
+        inset 0 -1px 0 rgba(255, 255, 255, .06),
+        inset 0 0 0 1px rgba(255, 255, 255, .12),
+        0 18px 50px rgba(0, 0, 0, .38);
+}
+
+/* helder glas: boven film en beeld, laat zoveel mogelijk door */
+.glas-helder {
+    -webkit-backdrop-filter: blur(16px) saturate(170%) brightness(.92);
+    backdrop-filter: blur(16px) saturate(170%) brightness(.92);
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, .03)),
+        rgba(0, 0, 0, .18);
+}
+
+/* glans aan de bovenkant, zoals licht dat op glas valt */
+.glas::before,
+.glas-helder::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+    background:
+        radial-gradient(130% 70% at 15% -10%, rgba(255, 255, 255, .22), transparent 55%),
+        radial-gradient(90% 60% at 100% 120%, rgba(255, 255, 255, .08), transparent 60%);
+}
+
+/* ---------- indeling ---------- */
+
+/* links de film over de volle hoogte (op een 16:9 scherm precies 4:3), rechts de kaart */
+.scherm {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: minmax(0, calc(100vh * 4 / 3)) minmax(380px, 1fr);
+    height: 100vh;
+}
+
+.film {
+    position: relative;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+}
+
+/* de film loopt van rand tot rand. rechts vloeit hij over in het licht van de film
+   (zoals de "background extension" van Apple), zodat er geen harde rand is */
+.film-buiten {
+    container-type: size;
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 56px), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 56px), transparent);
+}
+
+/* dimlaag onderaan, zodat de glazen bediening boven het beeld goed leesbaar blijft */
+.film-buiten::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 34%;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, .5));
+    pointer-events: none;
+}
+
+/* het 4:3-beeld bedekt het hele vlak (zoals object-fit: cover).
+   zo blijven de foto's van nu precies uitgelijnd, ook als het scherm een andere maat heeft */
+.film-kader {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: max(100cqw, 100cqh * 4 / 3);
+    aspect-ratio: 4 / 3;
+    transform: translate(-50%, -50%);
+    overflow: hidden;
+    background: #000;
+    --split: 100%;
+}
+
+.film-kader video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* ---------- toen en nu ---------- */
+
+/* de laag schuift naar rechts en de binnenkant schuift evenveel terug.
+   zo blijft de foto stil staan. alleen transform: de browser hoeft niets opnieuw te tekenen */
+.nu-laag {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    transform: translate3d(var(--split), 0, 0);
+    will-change: transform;
+}
+
+.nu-binnen {
+    position: absolute;
+    inset: 0;
+    transform: translate3d(calc(-1 * var(--split)), 0, 0);
+    will-change: transform;
+    background:
+        radial-gradient(80% 80% at 70% 40%, #3a3a3e, #1c1c1e);
+}
+
+.nu-laag img {
+    -webkit-user-drag: none;
+    user-select: none;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: translate(var(--fx, 0%), var(--fy, 0%)) scale(var(--fs, 1));
+}
+
+.nu-leeg {
+    position: absolute;
+    top: 50%;
+    left: calc(var(--split) + (100% - var(--split)) / 2);
+    transform: translate(-50%, -50%);
+    margin: 0;
+    color: var(--label-2);
+    font-size: 24px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.is-punt .film-kader { touch-action: none; cursor: ew-resize; }
+
+.splits {
+    position: absolute;
+    inset: 0;
+    transform: translate3d(var(--split), 0, 0);
+    will-change: transform;
+    pointer-events: none;
+}
+
+.splits-lijn {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -1.5px;
+    width: 3px;
+    background: #fff;
+    box-shadow: 0 0 18px rgba(0, 0, 0, .55);
+}
+
+/* de greep: in rust een klein glazen knopje, bij vasthouden een lens */
+.splits-greep {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 76px;
+    height: 76px;
+    transform: translate(-50%, -50%);
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    color: #fff;
+    -webkit-backdrop-filter: blur(8px) saturate(170%);
+    backdrop-filter: blur(8px) saturate(170%);
+    background: rgba(255, 255, 255, .16);
+    box-shadow:
+        inset 0 1.5px 0 rgba(255, 255, 255, .6),
+        inset 0 -2px 6px rgba(0, 0, 0, .18),
+        inset 0 0 0 1px rgba(255, 255, 255, .25),
+        0 10px 30px rgba(0, 0, 0, .4);
+    transition: width .45s var(--veer), height .45s var(--veer), background .3s;
+}
+.splits-greep svg { width: 34px; height: 34px; transition: opacity .2s; }
+.splits-greep svg path { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+
+.is-slepen .splits-greep {
+    width: 128px;
+    height: 128px;
+    background: rgba(255, 255, 255, .04);
+    -webkit-backdrop-filter: blur(1px) saturate(150%) brightness(1.08);
+    backdrop-filter: blur(1px) saturate(150%) brightness(1.08);
+}
+.is-slepen .splits-greep svg { opacity: 0; }
+.heeft-lens.is-slepen .splits-greep {
+    backdrop-filter: url(#lens) saturate(150%) brightness(1.08);
+}
+
+.jaar {
+    position: absolute;
+    top: 24px;
+    padding: 9px 18px;
+    border-radius: var(--rond-knop);
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -.01em;
+    pointer-events: none;
+}
+.jaar-toen { left: 24px; }
+.jaar-nu { right: 72px; } /* niet in de zachte rand rechts */
+
+/* bovenaan, want onderaan zweeft de bediening */
+.sleep-hint {
+    position: absolute;
+    top: 24px;
+    left: 50%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    padding: 12px 22px 12px 16px;
+    border-radius: var(--rond-knop);
+    font-size: 21px;
+    font-weight: 600;
+    pointer-events: none;
+    transform: translateX(-50%);
+    animation: hint-schuif 2.6s var(--zacht) infinite;
+}
+.sleep-hint svg path { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+
+@keyframes hint-schuif {
+    0%, 100% { transform: translateX(-50%); }
+    50% { transform: translateX(calc(-50% - 22px)); }
+}
+
+/* ---------- bedieningsbalk ---------- */
+
+/* de bediening zweeft als helder glas boven de film */
+.bediening {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 28px;
+    z-index: 5;
+    display: flex;
+    justify-content: center;
+    padding: 0 40px;
+    pointer-events: none;
+}
+
+.bediening-balk {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    width: min(100%, 980px);
+    padding: 9px 12px 9px 9px;
+    border-radius: var(--rond-tegel);
+    pointer-events: auto;
+}
+
+.knop-rond,
+.knop-icoon {
+    flex: none;
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: var(--rond-knop);
+    background: var(--vulling);
+    color: #fff;
+    transition: transform .3s var(--veer), background .2s;
+}
+.knop-rond { width: 66px; height: 66px; }
+.knop-rond svg { width: 30px; height: 30px; }
+.knop-icoon { width: 54px; height: 54px; }
+.knop-icoon svg { width: 28px; height: 28px; }
+.knop-rond:active, .knop-icoon:active { transform: scale(.9); background: var(--vulling-2); }
+
+.icoon-speel { display: none !important; }
+.is-gepauzeerd .icoon-pauze { display: none !important; }
+.is-gepauzeerd .icoon-speel { display: block !important; }
+
+.tijdlijn {
+    position: relative;
+    flex: 1;
+    height: 60px;
+    cursor: pointer;
+    touch-action: none;
+}
+.tijdlijn::before,
+.tijdlijn-gevaren {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    height: 7px;
+    margin-top: -3.5px;
+    border-radius: 4px;
+}
+.tijdlijn::before { right: 0; background: rgba(255, 255, 255, .22); }
+.tijdlijn-gevaren { width: 0; background: #fff; }
+
+.tijdlijn-punt {
+    position: absolute;
+    top: 50%;
+    width: 52px;
+    height: 52px;
+    margin: -26px 0 0 -26px;
+    border: 0;
+    background: none;
+    display: grid;
+    place-items: center;
+}
+.tijdlijn-punt span {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: rgba(40, 40, 44, .9);
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, .9);
+    transition: transform .3s var(--veer);
+}
+.tijdlijn-punt.is-bezocht span { background: var(--accent); }
+.tijdlijn-punt:active span { transform: scale(1.3); }
+
+/* ---------- zijbalk: kaart (inhoud, dus geen glas) ---------- */
+
+.zijbalk {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-height: 0;
+    padding: 20px 20px 20px 8px;
+}
+
+.kaart-tegel {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 34%; /* de kaart blijft groot genoeg, ook met een lange tekst eronder */
+    overflow: hidden;
+    border-radius: var(--rond-tegel);
+    background: #1c1c1e;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, .5), 0 0 0 1px rgba(255, 255, 255, .07);
+}
+
+.kaart { position: absolute; inset: 0; background: #1c1c1e; }
+
+/* donkere kaart, zoals Kaarten in donkere weergave */
+.kaart .leaflet-tile-pane {
+    filter: invert(1) hue-rotate(180deg) grayscale(.85) brightness(.9) contrast(.9);
+}
+.leaflet-container { font-family: var(--letter); background: #1c1c1e; }
+.leaflet-control-attribution {
+    background: rgba(0, 0, 0, .45) !important;
+    color: rgba(255, 255, 255, .6) !important;
+    font-size: 11px;
+    border-radius: 0;
+}
+.leaflet-control-attribution a { color: rgba(255, 255, 255, .8) !important; }
+
+.punt-marker {
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: rgba(28, 28, 30, .92);
+    color: #fff;
+    font-size: 20px;
+    font-weight: 700;
+    box-shadow: 0 0 0 3px #fff, 0 6px 16px rgba(0, 0, 0, .55);
+    transition: background .3s;
+}
+/* iets kleiner dan in de archief-stijl, nog steeds 44pt om aan te raken */
+.kaart .punt-marker {
+    width: 44px !important;
+    height: 44px !important;
+    margin-left: -22px !important;
+    margin-top: -22px !important;
+    font-size: 18px;
+}
+.punt-marker.is-bezocht { background: var(--accent); }
+.punt-marker.is-actief {
+    box-shadow: 0 0 0 3px #fff, 0 0 0 11px rgba(215, 47, 25, .45), 0 6px 16px rgba(0, 0, 0, .55);
+}
+
+/* de boot: een rode stip met een zachte golf, zoals "hier ben je" */
+.boot-marker span {
+    position: relative;
+    display: block;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 4px #fff, 0 4px 14px rgba(0, 0, 0, .5);
+}
+.boot-marker span::after {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    background: rgba(215, 47, 25, .45);
+    z-index: -1;
+    animation: golf 2.4s ease-out infinite;
+}
+@keyframes golf {
+    from { transform: scale(1); opacity: .9; }
+    to { transform: scale(3); opacity: 0; }
+}
+
+/* ---------- puntkaart (glas, veel tekst: normaal glas) ---------- */
+
+.punt-kaart {
+    flex: 0 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 22px 24px 22px;
+    border-radius: var(--rond-tegel);
+    animation: vel-in .6s var(--veer);
+}
+
+.punt-nummer {
+    margin: 0 0 6px;
+    color: var(--label-2);
+    font-size: 15px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .07em;
+}
+
+.punt-kaart h2 {
+    margin: 0 0 10px;
+    font-size: 34px;
+    font-weight: 600;
+    letter-spacing: -.015em;
+    line-height: 1.08;
+}
+
+.punt-tekst {
+    margin: 0 0 20px;
+    color: rgba(255, 255, 255, .88);
+    font-size: 20px;
+    line-height: 1.42;
+}
+
+.punt-knoppen { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* ---------- knoppen ---------- */
+
+.knop {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 58px;
+    padding: 0 26px;
+    border: 0;
+    border-radius: var(--rond-knop);
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: 0;
+    transition: transform .35s var(--veer), filter .2s;
+}
+.knop svg { width: 22px; height: 22px; }
+.knop:active { transform: scale(.95); filter: brightness(1.15); }
+
+/* knop op glas: gewone vulling (geen glas op glas) */
+.knop-vulling {
+    background: var(--vulling);
+    color: #fff;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28), inset 0 0 0 1px rgba(255, 255, 255, .1);
+}
+
+/* de belangrijkste knop: rood met een donkere onderrand, zoals op hetutrechtsarchief.nl */
+.knop-prominent {
+    background: var(--accent);
+    color: #fff;
+    box-shadow:
+        inset 0 -3px 0 var(--accent-rand),
+        0 10px 26px rgba(215, 47, 25, .35);
+}
+
+.knop-groot { min-height: 74px; padding: 0 36px; font-size: 24px; }
+.knop-groot svg { width: 26px; height: 26px; }
+
+/* ---------- lagen en vellen ---------- */
+
+.laag {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background: rgba(0, 0, 0, .35); /* dimlaag van 35%, zoals Apple adviseert */
+}
+
+.vel {
+    width: min(820px, 100%);
+    max-height: 88vh;
+    overflow-y: auto;
+    padding: 48px 50px 50px;
+    border-radius: var(--rond-tegel);
+    animation: vel-in .65s var(--veer);
+}
+
+@keyframes vel-in {
+    from { opacity: 0; transform: translateY(28px) scale(.94); }
+    to { opacity: 1; transform: none; }
+}
+
+.vel h1, .vel h2 {
+    margin: 0 0 18px;
+    font-weight: 600;
+    letter-spacing: -.02em;
+    line-height: 1.08;
+}
+.vel h1 { font-size: 54px; }
+.vel h2 { font-size: 42px; }
+.vel p { margin: 0 0 28px; color: rgba(255, 255, 255, .86); font-size: 22px; line-height: 1.5; }
+
+/* kleine kop met een rood blokje, het rood van het archief */
+.ondertitel {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 10px !important;
+    color: rgba(255, 255, 255, .78) !important;
+    font-size: 16px !important;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .09em;
+}
+.ondertitel::before {
+    content: "";
+    flex: none;
+    width: 12px;
+    height: 12px;
+    background: var(--accent);
+}
+
+.stappen {
+    list-style: none;
+    margin: 26px 0 34px;
+    padding: 0;
+    display: grid;
+    gap: 18px;
+    font-size: 22px;
+    line-height: 1.4;
+}
+.stappen li { display: flex; align-items: center; gap: 18px; color: rgba(255, 255, 255, .9); }
+.stap-icoon {
+    flex: none;
+    width: 54px;
+    height: 54px;
+    display: grid;
+    place-items: center;
+    border-radius: var(--rond-knop);
+    background: var(--vulling);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28);
+}
+.stap-icoon svg { width: 28px; height: 28px; }
+
+.meer-tekst p { margin: 0 0 16px; }
+.meer .knop, #meer .knop { margin-top: 12px; }
+
+.colofon-lijst { margin: 0 0 30px; display: grid; grid-template-columns: max-content 1fr; gap: 12px 28px; font-size: 18px; line-height: 1.5; }
+.colofon-lijst dt { color: var(--label-3); font-weight: 600; }
+.colofon-lijst dd { margin: 0; color: rgba(255, 255, 255, .88); }
+.credit { display: block; }
+
+/* wachtstand: groot en rustig, de film is de held */
+.wachtstand {
+    place-items: end start;
+    padding: 0 0 9vh 6vw;
+    background: linear-gradient(to top, rgba(0, 0, 0, .78), rgba(0, 0, 0, .15) 55%, rgba(0, 0, 0, 0));
+    cursor: pointer;
+}
+.wachtstand h1 {
+    margin: 0 0 34px;
+    font-size: clamp(60px, 7.4vw, 128px);
+    font-weight: 600;
+    letter-spacing: -.03em;
+    line-height: 1;
+    color: #fff;
+    text-shadow: 0 6px 40px rgba(0, 0, 0, .45);
+}
+.wachtstand .ondertitel { color: rgba(255, 255, 255, .8) !important; }
+.wachtstand-knop { animation: ademen 3.6s ease-in-out infinite; }
+
+@keyframes ademen {
+    0%, 100% { box-shadow: inset 0 -3px 0 var(--accent-rand), 0 10px 28px rgba(215, 47, 25, .35); }
+    50% { box-shadow: inset 0 -3px 0 var(--accent-rand), 0 10px 50px rgba(215, 47, 25, .7); }
+}
+
+/* ---------- logo van Het Utrechts Archief ---------- */
+
+.hua-logo {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 60px;
+    height: 60px;
+    background: var(--accent);
+}
+.hua-logo img { display: block; width: 100%; height: 100%; }
+.hua-logo-groot { width: 104px; height: 104px; }
+
+/* ---------- kop van de zijbalk: logo, naam, taal, info ---------- */
+
+.zijkop {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px;
+    border-radius: var(--rond-tegel);
+}
+.zijkop-naam {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+    padding-left: 4px;
+}
+.zijkop-naam strong { font-size: 22px; font-weight: 600; }
+.zijkop-naam span { font-size: 14px; color: var(--label-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.knop-taal { font-size: 17px; font-weight: 600; letter-spacing: .04em; }
+
+/* taalkeuze in de uitleg */
+.vel-kop { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.vel-kop .ondertitel { margin: 0 !important; }
+.taal-keuze { display: flex; gap: 4px; padding: 4px; border-radius: var(--rond-knop); background: rgba(0, 0, 0, .25); }
+.taal-knop {
+    min-height: 48px;
+    padding: 0 18px;
+    border: 0;
+    border-radius: 3px;
+    background: transparent;
+    color: var(--label-2);
+    font-size: 18px;
+    font-weight: 500;
+}
+.taal-knop[aria-pressed="true"] { background: #fff; color: #222; }
+.vel-kop + h1 { margin-top: 18px; }
+
+/* wachtstand */
+.wachtstand-logo { position: absolute; top: 40px; left: 6vw; }
+.wachtstand-engels { margin: -18px 0 34px; font-size: 26px; color: rgba(255, 255, 255, .78); }
+.wachtstand-knop-en { color: rgba(255, 255, 255, .8); font-weight: 400; }
+
+/* informatie (colofon) */
+.vel-info { width: min(900px, 100%); }
+.info-kop { display: flex; align-items: center; gap: 24px; margin-bottom: 8px; }
+.info-kop h2 { margin: 0; }
+.vel-info h3 { margin: 26px 0 6px; font-size: 22px; font-weight: 600; }
+.vel-info p { margin: 0; font-size: 19px; }
+.vel-info .colofon-lijst { margin-top: 6px; }
+
+/* ---------- toegankelijkheid ---------- */
+
+/* alleen voor schermlezers (niet te zien) */
+.voor-schermlezer {
+    position: absolute !important;
+    width: 1px; height: 1px;
+    margin: -1px; padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* focus ook zichtbaar op de wachtstand en de greep van de lijn */
+.wachtstand:focus-visible { outline: 4px solid #fff; outline-offset: -12px; }
+.splits-greep:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+
+/* klein venster: "Ben je er nog?" */
+.vel-klein { width: min(560px, 100%); text-align: center; }
+.vel-klein .knop { margin: 0 auto; }
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* minder transparantie: stevig materiaal in plaats van glas */
+@media (prefers-reduced-transparency: reduce) {
+    .glas, .glas-helder, .splits-greep {
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none !important;
+        background: #2c2c2e;
+    }
+    .ambient { display: none; }
+}
+
+/* meer contrast: duidelijke randen en donkerder glas */
+@media (prefers-contrast: more) {
+    .glas, .glas-helder { background: rgba(20, 20, 22, .9); box-shadow: inset 0 0 0 2px #fff; }
+    .knop-vulling { box-shadow: inset 0 0 0 2px #fff; }
+}
+
+/* smal scherm of ingezoomd (200%): alles onder elkaar en de pagina mag scrollen (WCAG 1.4.4 en 1.4.10) */
+@media (max-width: 900px) {
+    html, body { height: auto; overflow: auto; }
+    .scherm { grid-template-columns: 1fr; grid-template-rows: auto auto; height: auto; }
+    .film { height: min(75vw, 70vh); min-height: 240px; }
+    .zijbalk { padding: 12px; }
+    .kaart-tegel { flex: none; height: 260px; min-height: 0; }
+    .punt-kaart { flex: none; overflow: visible; }
+    .vel { padding: 30px; }
+    .vel h1 { font-size: 36px; }
+    .vel h2 { font-size: 30px; }
+    .vel p { font-size: 19px; }
+    .bediening { bottom: 10px; padding: 0 10px; }
+    .bediening-balk { gap: 8px; }
+    .knop-rond { width: 48px; height: 48px; }
+    .jaar { top: 10px; padding: 6px 12px; font-size: 16px; }
+    .jaar-toen { left: 10px; }
+    .jaar-nu { right: 30px; }
+    .sleep-hint { top: 52px; padding: 8px 14px; font-size: 16px; }
+    .volgende { top: 10px; min-width: 0; max-width: calc(100% - 20px); padding: 8px 14px 10px; }
+    .volgende strong { font-size: 18px; }
+    .langs, .archief-strook { left: 10px; bottom: 80px; }
+    .langs img { width: 72px; height: 54px; }
+    .langs strong { font-size: 17px; }
+    .archief-foto { width: 96px; height: 72px; }
+    .archief-label { display: none; }
+    .zijkop-naam span { display: none; }
+    .splits-greep { width: 56px; height: 56px; }
+}
+
+/* ---------- foto's uit het archief ---------- */
+
+/* bij een punt verschijnen de foto's uit het archief links onder in beeld */
+.archief-strook {
+    position: absolute;
+    left: 28px;
+    bottom: 128px;
+    z-index: 4;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    pointer-events: none;
+}
+
+.archief-label {
+    margin: 0;
+    padding: 7px 14px;
+    border-radius: var(--rond-knop);
+    font-size: 16px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+}
+
+.archief-fotos { display: flex; gap: 14px; }
+
+.archief-foto {
+    width: 176px;
+    height: 132px;
+    padding: 0;
+    border: 4px solid #fff;
+    border-radius: 3px;
+    background: #222;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, .5);
+    overflow: hidden;
+    cursor: pointer;
+    pointer-events: auto;
+    transform: rotate(calc((var(--i) - 1) * 1.6deg));
+    animation: foto-in .7s var(--veer) both;
+    animation-delay: calc(.25s + var(--i) * .12s);
+    transition: transform .25s var(--veer);
+}
+.archief-foto:active { transform: scale(.96); }
+.archief-foto img { width: 100%; height: 100%; object-fit: cover; display: block; -webkit-user-drag: none; }
+
+@keyframes foto-in {
+    from { opacity: 0; transform: translateY(30px) scale(.85); }
+}
+
+/* punten tussen de bruggen (1a, 1b ...): een klein rondje zonder nummer,
+   zodat ze niet over de bruggen vallen. de vinger raakt toch een groter vlak (::before) */
+.kaart .punt-marker.is-tussen {
+    width: 18px !important;
+    height: 18px !important;
+    margin: -9px 0 0 -9px !important;
+    box-shadow: 0 0 0 3px #fff, 0 3px 10px rgba(0, 0, 0, .5);
+}
+.punt-marker.is-tussen::before { content: ""; position: absolute; inset: -13px; }
+.punt-marker.is-tussen.is-actief {
+    box-shadow: 0 0 0 3px #fff, 0 0 0 9px rgba(215, 47, 25, .45);
+}
+.tijdlijn-punt.is-tussen span { width: 11px; height: 11px; box-shadow: 0 0 0 2.5px rgba(255, 255, 255, .8); }
+
+/* ---------- tijdens het varen ---------- */
+
+/* volgende stop, bovenaan in beeld */
+.volgende {
+    position: absolute;
+    top: 24px;
+    left: 50%;
+    z-index: 3;
+    display: grid;
+    grid-template-columns: auto;
+    align-items: center;
+    column-gap: 12px;
+    row-gap: 8px;
+    min-width: 280px;
+    max-width: calc(100% - 140px);
+    padding: 12px 22px 14px;
+    border-radius: var(--rond-tegel);
+    transform: translateX(-50%);
+    pointer-events: none;
+    animation: volgende-in .6s var(--veer);
+}
+@keyframes volgende-in {
+    from { opacity: 0; transform: translate(-50%, -16px); }
+}
+.volgende-label {
+    grid-column: 1 / -1;
+    color: var(--label-2);
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+}
+.volgende strong { font-size: 22px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.volgende-balk {
+    grid-column: 1 / -1;
+    height: 4px;
+    border-radius: 2px;
+    background: rgba(255, 255, 255, .22);
+    overflow: hidden;
+}
+.volgende-balk span { display: block; height: 100%; width: 0; background: #fff; }
+
+/* een punt waar de boot langs vaart (1a, 1b ...) */
+.langs {
+    position: absolute;
+    left: 28px;
+    bottom: 128px;
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    max-width: min(520px, calc(100% - 56px));
+    padding: 10px 22px 10px 10px;
+    border: 0;
+    border-radius: var(--rond-tegel);
+    color: #fff;
+    text-align: left;
+    cursor: pointer;
+    animation: langs-in .6s var(--veer);
+    transition: transform .3s var(--veer);
+}
+.langs:active { transform: scale(.97); }
+.langs img {
+    flex: none;
+    width: 112px;
+    height: 84px;
+    object-fit: cover;
+    border: 3px solid #fff;
+    border-radius: 3px;
+    -webkit-user-drag: none;
+}
+.langs img[hidden] { display: none; }
+.langs-tekst { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.langs-label { color: var(--label-2); font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: .07em; }
+.langs strong { font-size: 21px; line-height: 1.2; }
+.langs-tik { display: flex; align-items: center; gap: 6px; margin-top: 2px; color: #ff9c8c; font-size: 16px; font-weight: 600; }
+@keyframes langs-in {
+    from { opacity: 0; transform: translateX(-40px); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .langs, .volgende { animation: none; }
+}
+.punt-marker.is-woord { font-size: 14px; letter-spacing: .02em; }
+
+/* lange titels: de kaart blijft passen, ook op een lager scherm */
+.punt-kaart h2 { font-size: clamp(24px, 3.3vh, 34px); }
+.punt-tekst { font-size: clamp(17px, 2.2vh, 20px); margin-bottom: 16px; }
+
+/* meer uit het archief: grote foto met onderschrift */
+.vel-meer { width: min(1100px, 100%); }
+.meer-beeld { margin: 0 0 14px; }
+.meer-beeld img {
+    display: block;
+    width: 100%;
+    max-height: 52vh;
+    object-fit: contain;
+    background: rgba(0, 0, 0, .35);
+    border-radius: 3px;
+}
+.meer-beeld figcaption { margin-top: 10px; color: var(--label-2); font-size: 16px; line-height: 1.45; }
+
+.meer-duimen { display: flex; gap: 10px; margin: 0 0 22px; }
+.meer-duimen:empty { display: none; }
+.meer-duim {
+    width: 110px;
+    height: 78px;
+    padding: 0;
+    border: 3px solid transparent;
+    border-radius: 3px;
+    background: #222;
+    overflow: hidden;
+    cursor: pointer;
+    opacity: .6;
+}
+.meer-duim[aria-pressed="true"] { border-color: #fff; opacity: 1; }
+.meer-duim img { width: 100%; height: 100%; object-fit: cover; display: block; }

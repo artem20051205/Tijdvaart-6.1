@@ -1,4 +1,5 @@
-# in deze map staan alleen foto's: geen php uitvoeren
-<FilesMatch "\.(php|phtml|phar)$">
+# geen php uitvoeren in de map met uploads
+<FilesMatch "\.(php|phtml|phar|phps)$">
     Require all denied
 </FilesMatch>
+Options -Indexes
