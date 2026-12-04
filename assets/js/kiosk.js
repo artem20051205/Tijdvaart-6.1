@@ -43,6 +43,9 @@
     let staat = 'wachtstand';
     let actiefPunt = null;
     let laatsteTijd = 0;
+    // het punt dat we net gesloten hebben. na een sprong staat de film soms een beeld vóór het punt,
+    // dan zou "Verder varen" hetzelfde punt meteen weer openen
+    let netGesloten = null;
     let idleTimer = null;
     let autoVerderTimer = null;
     let eindeTimer = null;
@@ -222,7 +225,7 @@
 
         if (staat === 'varen' && !film.paused) {
             // zijn we net langs een punt gevaren?
-            const gepasseerd = punten.find((p) => laatsteTijd < p.tijd && t >= p.tijd);
+            const gepasseerd = punten.find((p) => laatsteTijd < p.tijd && t >= p.tijd && p !== netGesloten);
             if (gepasseerd && isTussen(gepasseerd)) {
                 toonLangs(gepasseerd);
             } else if (gepasseerd) {
@@ -323,6 +326,7 @@
     let vaartTijd = 0;
 
     function vaarNaarTijd(doel, daarna) {
+        netGesloten = null;
         sluitPunt();
         verbergLangs();
         film.pause();
@@ -572,6 +576,7 @@
     }
 
     function verderVaren() {
+        netGesloten = actiefPunt;
         sluitPunt();
         verbergLaag(einde);
         staat = 'varen';
@@ -726,6 +731,7 @@
         werkMarkersBij();
         film.currentTime = 0;
         laatsteTijd = 0;
+        netGesloten = null;
         staat = 'varen';
         speel();
         bijAanraking();
