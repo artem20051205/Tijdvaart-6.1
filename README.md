@@ -1,5 +1,11 @@
 # Ontmoet de Oudegracht – vaar mee in 1929
 
+## 🎬 Video: zo werkt Tijdvaart (2:38)
+
+[![Bekijk de video](docs/video/voorbeeld.jpg)](docs/video/tijdvaart.mp4)
+
+**[▶ Bekijk de video (docs/video/tijdvaart.mp4)](docs/video/tijdvaart.mp4)**: de kiosk voor bezoekers, het CMS, stukjes code en hoe de site in stappen is gegroeid. Met Nederlandse ondertitels.
+
 Interactieve webapplicatie voor de tentoonstelling *Ontmoet de Oudegracht* van Het Utrechts Archief (maart 2027).
 De bezoeker vaart mee met de film uit 1929. Bij elk punt stopt de boot en sleept de bezoeker een lijn over het beeld: links 1929, rechts hoe het er nu uitziet.
 
